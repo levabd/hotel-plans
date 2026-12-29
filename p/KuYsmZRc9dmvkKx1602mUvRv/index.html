@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Pickalbatros Palace Resort - Hurghada · План відпочинку 01.07.2027–08.07.2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <style>
+    html, body {
+      overflow-x: hidden;
+      max-width: 100vw;
+      -webkit-tap-highlight-color: transparent;
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .snap-row { scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+    .snap-card { scroll-snap-align: start; }
+    .safe-bottom { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)); }
+    .nav-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+    .card-title { font-size: 16px; line-height: 1.35; }
+    .card-desc { font-size: 14px; line-height: 1.48; }
+  </style>
+</head>
+<body class="min-h-screen safe-bottom md:pb-12">
+  <div id="app" class="max-w-5xl mx-auto px-3 sm:px-5 pt-3">
+    <!-- Compact Non-Fixed Header (never obscures mobile viewport) -->
+    <header id="header-root" class="bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-5 shadow-sm mb-3"></header>
+
+    <!-- Desktop Top Tabs -->
+    <nav id="desktop-tabs" class="hidden md:flex items-center gap-2 mb-4 bg-white border border-slate-200 rounded-xl p-1.5 shadow-sm"></nav>
+
+    <!-- Horizontal Snap-X Day Switcher (visible on Day view) -->
+    <section id="day-strip-wrap" class="mb-3"></section>
+
+    <!-- Main Dynamic View Container -->
+    <main id="main-root" class="space-y-3.5 min-w-0"></main>
+  </div>
+
+  <!-- Deadlines & Financial Safety Modal -->
+  <div id="deadlines-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto">
+    <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-2">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 bg-slate-50">
+        <div class="flex items-center gap-2 font-semibold text-slate-900 text-[16px]">
+          <i data-lucide="calendar-clock" class="w-5 h-5 text-indigo-600"></i>
+          <span>Дедлайни та фінансово-транспортна пам'ятка</span>
+        </div>
+        <button id="close-deadlines-btn" type="button" class="p-2 rounded-lg text-slate-500 hover:bg-slate-200/70" aria-label="Закрити">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="deadlines-modal-body" class="p-4 sm:p-5 space-y-5 text-[14px] text-slate-700"></div>
+    </div>
+  </div>
+
+  <!-- Fixed Mobile Bottom Navigation Bar (4 Core Tabs) -->
+  <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 nav-bottom shadow-lg">
+    <div class="grid grid-cols-4 max-w-lg mx-auto" id="mobile-tabs-grid"></div>
+  </nav>
+
+  <script>
+    const PLAN = {"plan_id": "pl_68b2def9d603", "plan_token": "KuYsmZRc9dmvkKx1602mUvRv", "version": 1, "created_at": "2026-12-29T09:33:54", "updated_at": "2026-12-29T09:33:54", "locale": "uk", "input_contract": {"destination": {"country": "Єгипет", "region": "Хургада", "city": "Port Ghalib", "climate_type": "red_sea", "latitude": 27.12051, "longitude": 33.82652, "nearest_airport_transfer_min": 20}, "hotel": {"hotel_key": "albatros-palace", "canonical_name": "Pickalbatros Palace Resort - Hurghada", "stars": 5.0, "board": "All Inclusive", "territory_m2": 72000, "heated_kids_pool": "confirmed", "heated_aquapark_winter": "unknown", "aquapark_level": "mega", "slides_count": 27, "slides_accessible_120cm_count": null, "beach_entry": "mixed", "beach_distance_m": null, "kids_club_dropoff_without_parent": "confirmed", "kids_club_hours": "Alba Kids Club для дітей 4–12 років (поділ на групи 4–8 та 9–12), працює 6 днів на тиждень у дві зміни орієнтовно 10:00–12:30 та 15:00–16:30, увечері проводиться міні-диско.", "kids_club_languages": ["англійська", "німецька", "російська", "французька", "італійська", "арабська"], "evening_club_after_20": "none", "paid_nanny_available": "on_request", "nanny_hourly_eur": null, "promenade_walkable": null, "kid_wow_features": ["Власний дитячий басейн із 5 водними гірками та підтвердженим зимовим підігрівом", "Безкоштовний доступ до сусіднього аквапарку Beach Albatros на 22 гірки (включно з дитячими)", "Великий вуличний дитячий майданчик із зонами для ігор і міні-футболу", "Дитячий клуб Alba Kids Club із творчими майстер-класами та щовечірнім міні-диско", "1 безкоштовний візит на вечірнє шоу Neverland за період проживання"], "dad_highlights": ["СПА-центр і зона джакузі тільки для дорослих із сауною, хамамом і масажем", "7–8 барів і лаунжів (Oriental Palace Bar, Blu Lounge, Red Sky Shisha Corner, Terrace Bar) та щовечірні шоу", "Снорклінг і дайвінг-центр біля власного коралового рифу з понтона", "Пляжний волейбол, тренажерний зал, тенісні та падел-корти на території сусіднього Beach Albatros"], "latitude": 27.12051, "longitude": 33.82652, "offer_url": "https://www.wakacje.pl/oferty/egipt/marsa-el-alam/albatros-palace-port-ghalib-ex-red-sea-the-palace-1193637.html?od-2027-07-01,7-dni,all-inclusive,1dorosly-1dziecko-20210601"}, "dates": {"check_in": "2027-07-01", "check_out": "2027-07-08", "nights": 7, "departure_city": "Kraków", "departure_hour": null, "tour_operator": "Exim Tours", "tour_price_pln": 6258.0}, "travelers": {"adults": 1, "children": 1, "child_name": "Віктор", "child_age_years": 6, "child_height_cm": 120, "home_city": "Kraków", "preferred_languages": ["uk", "pl"], "medical_notes": []}, "logistics_policy": "private_first_no_shopping_traps", "payment_profile": {"base_currency": "PLN", "secondary_currency": "EUR", "local_currency": "EGP", "pln_to_local_rate": 12.9702, "pln_to_uah_rate": 10.858, "card_first": true, "decline_dcc": true}, "constraints": {"no_start_before": "07:30", "max_comfortable_one_way_min": 75, "fatigue_audit_threshold_roundtrip_hours": 4.5, "avoid_group_shopping_stops": true, "require_child_friendly_pace": true, "child_height_cm": 120, "temporary_restrictions": []}, "local_artifacts": [], "locale": "uk"}, "weather_strategy_uk": "Усі 8 днів початку липня в Хургаді за кліматологією мають високу денну спеку 35.0–37.3°C (UV 7.0, без опадів, море 27.7°C) та відчутний північно-західний термічний вітер 28.1–35.9 км/год, тому жоден день не має ідеального статусу good: 6 днів оцінено як moderate, а Дні 1 і 6 — як poor через пориви до 57 км/год. Стратегія маршруту побудована на трьох правилах: 1) у вітряні дні poor (День 1 і День 6) повністю виключено відкриті морські й пустельні виїзди — лише готель, підігрітий дитячий басейн, критий ТРЦ Senzo Mall / Kidzo та вечірній лаунж; 2) морські й відкриті локації (Orange Bay, напівсубмарина, пустельне сафарі, Mini Egypt Park) розміщено у найменш вітряні moderate-дні (День 3: 28.5 км/год, День 4: 29.0 км/год, День 7: 32.1 км/год) із обов'язковою перевіркою фактичного прогнозу вітру за 12–24 год і 100% захищеним Варіантом 2 на випадок шквалу; 3) щодня діє липневий тепловий ритм: активність до 12:30, обов'язкова кондиціонована сієста 13:00–16:00 та вечірні прогулянки й видові локації під golden hour (18:48) і захід сонця (19:43).", "verified_venues": [{"venue_id": "hurghada-grand-aquarium", "name": "Hurghada Grand Aquarium", "category": "family_park", "description_uk": "Найбільший акваріум Єгипту в 5 хвилинах їзди від готелю: 24-метровий підводний тунель з акулами та скатами, критий тропічний ліс, зала викопних решток і відкритий міні-зоопарк із врятованими тваринами. Ідеальний сімейний хіт для дитини 6 років із щоденним годуванням акул.", "address": "Villages Road, Km 12, Magawish, Hurghada, Red Sea Governorate, Egypt", "latitude": 27.13479, "longitude": 33.82221, "drive_minutes": 5, "maps_url": "https://www.google.com/maps/search/?api=1&query=27.134790,33.822210", "operating_days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], "closed_days": [], "available_slots": ["morning (09:00-12:30, годування акул 11:00-12:00)", "midday (12:30-16:00, годування акул 15:00-16:00)", "evening (16:00-20:00, останній вхід о 18:00)"], "age_height_rules_uk": "Без обмежень за віком чи зростом для огляду акваріума й зоопарку (підвісний місток під наглядом дорослого). Занурення до акул заборонене дітям і потребує дайвінг-сертифіката.", "suitable_for_child": true, "safety_gear_note_uk": "Фотозйомка дозволена лише без спалаху. Для відкритої зони міні-зоопарку в липні обов'язкові головні убори, сонцезахисний крем і вода; вхідні зали кондиційовані.", "indoor_or_sheltered": true, "weather_sensitive": false, "estimated_cost_card_pln": 200, "estimated_cost_cash_pln": 60, "child_free_note_uk": "Для дитини 6 років (категорія 4–9 років) діє знижка 50%: квиток $17.50 замість $35 ($32 онлайн для дорослого); діти до 4 років безкоштовно.", "prebook_required": false, "prebook_lead_hours": 0, "is_distant_excursion": false, "source_note": "Офіційні тарифи, розклад 09:00–20:00 (останній вхід 18:00) та координати перевірено на 2026 рік."}, {"venue_id": "neverland-night-show", "name": "Neverland Night Show (Pickalbatros Alf Leila Wa Leila — Neverland Hurghada)", "category": "culture", "description_uk": "Масштабне вечірнє театралізовано-музичне шоу в східному палаці Alf Leila Wa Leila (понад 50 міжнародних артистів, фараонський мюзикл, танці та вечеря). Для гостей Pickalbatros Palace 1 візит за період проживання включено безкоштовно.", "address": "Safaga Road, Pickalbatros Alf Leila Wa Leila Resort, Hurghada, Red Sea Governorate, Egypt", "latitude": 27.09207, "longitude": 33.82362, "drive_minutes": 7, "maps_url": "https://www.google.com/maps/search/?api=1&query=27.092070,33.823620", "operating_days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], "closed_days": [], "available_slots": ["evening (19:30-22:00, початок шоу та вечері близько 19:30)"], "age_height_rules_uk": "Сімейне шоу без обмежень за віком чи зростом; для дитини 6 років особливо цікаві музично-танцювальні блоки й підсвітка палацу.", "suitable_for_child": true, "safety_gear_note_uk": "Спецспорядження не потрібне. Шоу завершується близько 22:00, тому для 6-річної дитини варто спланувати спокійний ранок наступного дня; при чутливості до гучної музики візьміть дитячі беруші.", "indoor_or_sheltered": true, "weather_sensitive": false, "estimated_cost_card_pln": 0, "estimated_cost_cash_pln": 40, "child_free_note_uk": "1 візит із вечерею та трансфером безкоштовний для тата й дитини за програмою All Inclusive готелю Pickalbatros Palace (поза пакетом коштує близько $100/ос.).", "prebook_required": true, "prebook_lead_hours": 24, "is_distant_excursion": false, "source_note": "Щоденне проведення шоу о 19:30–22:00 та координати комплексу Alf Leila Wa Leila підтверджено на 2026 рік."}, {"venue_id": "orange-bay-private-speedboat", "name": "Orange Bay (острів Гіфтун) — Приватний швидкісний катер", "category": "beach_water", "description_uk": "Приватна морська прогулянка швидкісним катером (лише 20 хв по воді замість 45–60 хв на переповненій яхті) до білосніжного мілководного пляжу Orange Bay із зупинкою для снорклінгу на кораловому рифі. Гнучкий темп без натовпу й чужих пасажирів.", "address": "Orange Bay, Giftun Island (відправлення з Hurghada Marina), Red Sea Governorate, Egypt", "latitude": 27.20906, "longitude": 33.92605, "drive_minutes": 20, "maps_url": "https://www.google.com/maps/search/?api=1&query=27.209060,33.926050", "operating_days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], "closed_days": [], "available_slots": ["morning (08:30-12:30, найкраща вода та менша спека)", "midday (13:00-17:00, післяобідній приватний слот)"], "age_height_rules_uk": "Доступно для дітей від 2 років; лагуна Orange Bay має безпечне мілководдя (до 1.5 км від берега), а на катері обов'язкова присутність дорослого.", "suitable_for_child": true, "safety_gear_note_uk": "Обов'язковий дитячий рятувальний жилет на борту та під час снорклінгу, маски й ласти входять у вартість. У липні критично важливі UV-футболка (рашгард), SPF 50+ і засіб від закачування при хвилі.", "indoor_or_sheltered": false, "weather_sensitive": true, "estimated_cost_card_pln": 780, "estimated_cost_cash_pln": 120, "child_free_note_uk": "Оплата йде за весь приватний катер (від €174–190 за човен включно з трансфером); якщо вхід на острів оплачується окремо, для дитини 6 років знижка 50% (€5 замість €10).", "prebook_required": true, "prebook_lead_hours": 24, "is_distant_excursion": false, "source_note": "Приватні катери з Hurghada Marina, умови на острові та координати підтверджено на 2026–2027 роки."}, {"venue_id": "royal-sea-scope-semi-submarine", "name": "Royal Sea Scope Semi-Submarine (Напівсубмарина з панорамним дном)", "category": "beach_water", "description_uk": "Безпечна альтернатива зачиненій субмарині Sindbad: судно не занурюється під воду, а має кондиціонований оглядовий відсік на 3–4 м нижче ватерлінії з вільним виходом на відкриту палубу. 45 хв спостереження за рифом і рибами плюс опціональний снорклінг.", "address": "Hurghada Marina Pier, Sakala, Hurghada, Red Sea Governorate, Egypt", "latitude": 27.22568, "longitude": 33.84214, "drive_minutes": 20, "maps_url": "https://www.google.com/maps/search/?api=1&query=27.225680,33.842140", "operating_days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], "closed_days": [], "available_slots": ["morning (09:00-11:00)", "midday (11:00-13:00)", "evening (15:00-17:00)"], "age_height_rules_uk": "Підходить для будь-якого віку й зросту та для тих, хто не вміє плавати — огляд рифу відбувається з комфортного крісла за панорамним склом.", "suitable_for_child": true, "safety_gear_note_uk": "На судні надаються рятувальні жилети та спорядження для снорклінгу. Для дотримання політики без групових автобусів краще доїхати до марини приватним таксі (20 хв) або замовити індивідуальний трансфер.", "indoor_or_sheltered": false, "weather_sensitive": true, "estimated_cost_card_pln": 210, "estimated_cost_cash_pln": 90, "child_free_note_uk": "Діти до 5 років безкоштовно, для дитини 6 років (категорія 6–11 років) діє дитячий тариф зі знижкою 50% (€8–10 замість €15–20).", "prebook_required": true, "prebook_lead_hours": 12, "is_distant_excursion": false, "source_note": "Три щоденні рейси (09:00, 11:00, 15:00), тарифи та позитивні відгуки кінця 2026 року підтверджено."}, {"venue_id": "hurghada-museum", "name": "Hurghada Museum (Музей старожитностей Хургади)", "category": "culture", "description_uk": "Сучасний повністю кондиціонований державний музей із 2000 артефактів від епохи фараонів до сучасності: мумії, саркофаги, бюст цариці Мерітамон і скарби затонулого корабля. Ідеальна культурна заміна виснажливій поїздці в Луксор у липневу спеку.", "address": "El-Nasr Road (Airport Road), Mubarak 6, Touristic Villages, Hurghada, Red Sea Governorate 84517, Egypt", "latitude": 27.15977, "longitude": 33.82143, "drive_minutes": 10, "maps_url": "https://www.google.com/maps/search/?api=1&query=27.159770,33.821430", "operating_days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], "closed_days": [], "available_slots": ["morning (10:00-13:00, каси до 12:00)", "evening (17:00-23:00, каси до 22:00 — найкращий час після пляжу)"], "age_height_rules_uk": "Без обмежень за віком і зростом; компактна експозиція на одному поверсі легко проходиться з 6-річною дитиною за 60–90 хвилин.", "suitable_for_child": true, "safety_gear_note_uk": "Повністю крите кондиціоноване приміщення; фото на смартфон без спалаху безкоштовне. На першому поверсі є сувенірна зона — проходьте одразу до музейних залів, щоб уникнути шопінг-пасток.", "indoor_or_sheltered": true, "weather_sensitive": false, "estimated_cost_card_pln": 45, "estimated_cost_cash_pln": 65, "child_free_note_uk": "Безкоштовний вхід для дітей ДО 6 років; у 6 років діє пільговий дитячий/учнівський тариф (150 EGP ≈ 12 PLN замість 300–350 EGP для дорослого — мати копію паспорта).", "prebook_required": false, "prebook_lead_hours": 0, "is_distant_excursion": false, "source_note": "Графік роботи (10:00–13:00 та 17:00–23:00), тарифи Міністерства туризму Єгипту та координати перевірено на 2026 рік."}, {"venue_id": "senzo-mall-kidzo", "name": "Senzo Mall & Kidzo Indoor Park", "category": "wellness_indoor", "description_uk": "Найближчий до готелю великий кондиціонований ТРЦ із критим парком розваг Kidzo (понад 30 атракціонів, автодром, м'яка ігрова зона та аркади), фудкортами, кінотеатром і гіпермаркетом Spinneys. Ідеальний резерв на пікову липневу спеку чи сильний вітер.", "address": "Safaga Road, Touristic Villages, Hurghada 1, Red Sea Governorate 1961530, Egypt", "latitude": 27.09515, "longitude": 33.82214, "drive_minutes": 6, "maps_url": "https://www.google.com/maps/search/?api=1&query=27.095150,33.822140", "operating_days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], "closed_days": [], "available_slots": ["morning (10:00-13:00)", "midday (13:00-17:30, найкращий порятунок від спеки)", "evening (17:30-23:00)"], "age_height_rules_uk": "Вхід у ТРЦ вільний; у Kidzo є м'яка зона для дітей до 120–130 см, аркадні автомати й автодром (для зросту 120 см доступні майже всі атракціони, окрім дорослих симуляторів).", "suitable_for_child": true, "safety_gear_note_uk": "Для м'якої ігрової зони Kidzo потрібні шкарпетки. Важливо: поповнення ігрової картки Kidzo часто приймають лише готівкою в EGP, хоча в магазинах і фудкорту працюють картки.", "indoor_or_sheltered": true, "weather_sensitive": false, "estimated_cost_card_pln": 60, "estimated_cost_cash_pln": 110, "child_free_note_uk": "Вхід до ТРЦ і Kidzo безкоштовний, оплачуються лише фактичні ігри/атракціони на поповнюваній картці Kidzo.", "prebook_required": false, "prebook_lead_hours": 0, "is_distant_excursion": false, "source_note": "Графік 10:00–23:00, наявність Kidzo, Spinneys та точні координати підтверджено на 2026–2027 роки."}, {"venue_id": "mini-egypt-park", "name": "Mini Egypt Park (Парк мініатюр у Макаді-Бей)", "category": "family_park", "description_uk": "Відкритий освітній парк у Макаді-Бей із 55–60 деталізованими макетами головних пам'яток Єгипту в масштабі 1:25 (піраміди Гізи, Сфінкс, Карнак, Абу-Сімбел, Александрійський маяк). Чудовий інтерактивний «весь Єгипет за 2 години» для 6-річного дослідника.", "address": "Makadi Bay Road, Hurghada 1, Red Sea Governorate 84517, Egypt", "latitude": 26.98736, "longitude": 33.85656, "drive_minutes": 25, "maps_url": "https://www.google.com/maps/search/?api=1&query=26.987360,33.856560", "operating_days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], "closed_days": [], "available_slots": ["morning (10:00-12:00)", "midday (12:00-16:00 — небажано у липневу спеку)", "evening (16:00-19:00, м'якше сонце для фото)"], "age_height_rules_uk": "Без обмежень за віком і зростом; рівні доріжки, комфортна прогулянка тривалістю 1.5–2 години.", "suitable_for_child": true, "safety_gear_note_uk": "Відкрита територія майже без суцільної тіні: у липні обирайте виключно ранок (10:00) або пізній день (після 16:30), обов'язкові панами, окуляри, SPF 50+ і запас води. Доїжджайте приватним таксі або індивідуальним авто з гідом.", "indoor_or_sheltered": false, "weather_sensitive": true, "estimated_cost_card_pln": 250, "estimated_cost_cash_pln": 120, "child_free_note_uk": "Діти до 4 років безкоштовно, для дитини 6 років (категорія 5–11 років) діє дитячий тариф близько 50% від дорослого ($28–39 дорослий з трансфером).", "prebook_required": true, "prebook_lead_hours": 12, "is_distant_excursion": false, "source_note": "Графік 10:00–19:00, 55+ макетів та координати в Макаді-Бей підтверджено на 2026–2027 роки."}, {"venue_id": "hurghada-marina-boulevard", "name": "Hurghada Marina Boulevard (Нова набережна яхт-порту)", "category": "food_promenade", "description_uk": "Найбільш доглянута пішохідна набережна Хургади (500 м уздовж яхтової гавані) без автотранспорту та з пунктами охорони на входах. Яхти, вечірня підсвітка, ресторани, морозиво, дитячий міні-поїзд і сусідня білосніжна мечеть Ель-Міна.", "address": "Marina Boulevard, Sakala, Hurghada, Red Sea Governorate, Egypt", "latitude": 27.22568, "longitude": 33.84214, "drive_minutes": 22, "maps_url": "https://www.google.com/maps/search/?api=1&query=27.225680,33.842140", "operating_days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], "closed_days": [], "available_slots": ["morning (10:00-13:00 — спекотно в липні)", "midday (13:00-18:00)", "evening (18:00-01:00 — ідеальний час на заході сонця та ввечері)"], "age_height_rules_uk": "Вільний вхід для сімей із дітьми будь-якого віку; пішохідна зона безпечна для прогулянки з 6-річною дитиною (стежити біля відкритого краю пірсів).", "suitable_for_child": true, "safety_gear_note_uk": "Охоронюваний периметр із відеоспостереженням. Для огляду сусідньої мечеті Ель-Міна (до вечірньої молитви) потрібен скромний одяг. Добирайтеся приватним таксі або Uber/Careem без зупинок у магазинах.", "indoor_or_sheltered": false, "weather_sensitive": false, "estimated_cost_card_pln": 180, "estimated_cost_cash_pln": 100, "child_free_note_uk": "Вхід на променад абсолютно безкоштовний для дорослих і дітей; оплачуються лише вечеря, морозиво або дитячий поїзд на місці.", "prebook_required": false, "prebook_lead_hours": 0, "is_distant_excursion": false, "source_note": "Режим роботи 10:00–01:00, безкоштовний вхід і координати перевірено на 2026–2027 роки."}, {"venue_id": "desert-jeep-stargazing-safari", "name": "Приватне сафарі на джипі 4×4 у пустелі + Спостереження зірок у телескоп", "category": "excursion", "description_uk": "Індивідуальний виїзд у Східну пустелю на приватному кондиціонованому джипі 4×4 без конвоїв квадроциклів: оглядові пагорби на заході сонця, бедуїнський чай, коротка прогулянка на верблюді, вечеря BBQ і спостереження планет та сузір'їв через телескоп.", "address": "Eastern Desert Safari Area (Safaga Road West), Hurghada, Red Sea Governorate, Egypt", "latitude": 27.145, "longitude": 33.72, "drive_minutes": 25, "maps_url": "https://www.google.com/maps/search/?api=1&query=27.145000,33.720000", "operating_days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], "closed_days": [], "available_slots": ["evening (15:00-20:30, старт після спаду липневої спеки — захід сонця, вечеря та зорі)"], "age_height_rules_uk": "Приватний 4×4 джип безпечний для дитини 6 років (120 см) на задньому сидінні з ременем безпеки; водіння квадроциклів свідомо виключене (дозволено з 16 років).", "suitable_for_child": true, "safety_gear_note_uk": "Обов'язково просити джип зі справними ременями безпеки та кондиціонером, закрите зручне взуття, арафатку/хустину від пилу й легку кофту на вечір після заходу сонця.", "indoor_or_sheltered": false, "weather_sensitive": true, "estimated_cost_card_pln": 880, "estimated_cost_cash_pln": 90, "child_free_note_uk": "Приватний джип оплачується за авто (€200–260 за машину з гідом, вечерею та телескопами — окремий квиток за дитину не потрібен).", "prebook_required": true, "prebook_lead_hours": 24, "is_distant_excursion": false, "source_note": "Приватні 4×4 програми зі спостереженням зірок (14:30/15:00–20:30) та ціни €200–260 за авто підтверджено на грудень 2026."}, {"venue_id": "little-buddha-hurghada", "name": "Little Buddha Hurghada (Лаунж-ресторан і клуб 21+)", "category": "dad_evening", "description_uk": "Знаковий азійський лаунж-ресторан і нічний клуб мережі Buddha-Bar на туристичному променаді Ель-Мамша: суші, авторські коктейлі, стильна тераса та діджей-сети до ранку. Варіант виключно для вечора тата за умови бронювання готельної няні.", "address": "Touristic Promenade (El Mamsha), Hurghada 1, Red Sea Governorate 1962807, Egypt", "latitude": 27.1875, "longitude": 33.83083, "drive_minutes": 14, "maps_url": "https://www.google.com/maps/search/?api=1&query=27.187500,33.830830", "operating_days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], "closed_days": [], "available_slots": ["midday (15:00-20:00 — ресторан та лаунж)", "evening (20:00-04:00 — вечеря до 23:00, клубні вечірки 23:00-04:00; пікові дні вт/чт/пт/нд)"], "age_height_rules_uk": "Вхід у клубну зону суворо 21+ (мати фото паспорта); локація НЕ підходить для дитини 6 років.", "suitable_for_child": false, "safety_gear_note_uk": "Оскільки вечірній дитячий клуб після 20:00 у Pickalbatros Palace відсутній, вихід тата можливий ЛИШЕ за умови попереднього бронювання платної сертифікованої няні готелю (paid_nanny_available=on_request). Дотримуйтесь smart-casual дрес-коду; повернення приватним таксі.", "indoor_or_sheltered": true, "weather_sensitive": false, "estimated_cost_card_pln": 260, "estimated_cost_cash_pln": 110, "child_free_note_uk": "Не застосовується (доросла локація 21+); орієнтовний вхід/барний депозит від 1000 EGP (~80–120 PLN).", "prebook_required": true, "prebook_lead_hours": 12, "is_distant_excursion": false, "source_note": "Статус роботи, розклад 15:00–04:00, правило 21+ і пікові вечори (вт, чт, пт, нд) підтверджено на 2026 рік."}, {"venue_id": "luxor-private-day-trip", "name": "Луксор: Приватна екскурсія на авто (Карнак, Долина Царів, храм Хатшепсут)", "category": "excursion", "description_uk": "Знакова далека екскурсія регіону до давньої столиці Фів приватним кондиціонованим авто з індивідуальним єгиптологом без групових автобусів і фабрик алебастру. Включає Карнакський храм, Долину Царів, храм Хатшепсут і Колоси Мемнона.", "address": "Karnak Temple & Valley of the Kings, Luxor, Luxor Governorate, Egypt", "latitude": 25.71883, "longitude": 32.65727, "drive_minutes": 240, "maps_url": "https://www.google.com/maps/search/?api=1&query=25.718830,32.657270", "operating_days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], "closed_days": [], "available_slots": ["morning (05:00-19:30, повний день ~14 год; дорога ~4 год в один бік)"], "age_height_rules_uk": "Формальних вікових обмежень немає, але 8+ годин дороги в обидва боки, виїзд о 05:00 (порушує правило no_start_before 07:30) та липнева спека 40–43°C у Долині Царів створюють критичне навантаження для 6-річної дитини.", "suitable_for_child": false, "safety_gear_note_uk": "Потрібне дитяче автокрісло/бустер для 4-годинного переїзду, 2+ л води на особу, парасолька від сонця, електроліти та сувора домовленість із гідом про виключення будь-яких шопінг-зупинок (алебастр/папірус).", "indoor_or_sheltered": false, "weather_sensitive": true, "estimated_cost_card_pln": 1150, "estimated_cost_cash_pln": 160, "child_free_note_uk": "Діти до 6 років безкоштовно; у 6 років на державні пам'ятки діє знижка 50%, але вартість приватного авто з гідом становить €240–320 за двох (1+1).", "prebook_required": true, "prebook_lead_hours": 48, "is_distant_excursion": true, "source_note": "Тривалість дороги (300 км / 4–4.5 год в один бік), виїзд 04:00–05:00 та тарифи приватних автотурів підтверджено на 2026–2027 роки."}], "rejected_closed_spots": [{"name": "Sindbad Submarines (Підводний човен Sindbad, Хургада)", "reason_uk": "Відхилено Zero-Closed-Spots Gate (аварія та закриття): компанія призупинила всі рейси після смертельної аварії 27 березня 2025 року (затоплення субмарини під час посадки, 6 загиблих); станом на кінець 2026 року роботу не відновлено й дати перезапуску немає. Замінено на безпечну напівсубмарину Royal Sea Scope."}, {"name": "Hard Rock Cafe Hurghada (Стара / нова локація)", "reason_uk": "Відхилено Zero-Closed-Spots Gate (зачинено / непідтверджене відкриття): ресторан закрився назавжди у червні 2021 року, відкриття другої локації постійно переноситься (статус «Coming Soon 2027» без точної дати; працює лише магазин сувенірів Rock Shop у Senzo Mall)."}, {"name": "Sand City Hurghada (Музей піщаних скульптур)", "reason_uk": "Відхилено через відсутність офіційно підтвердженого актуального розкладу/тарифів, скарги на стан експозиції у 2025–2026 роках і повну відсутність тіні на відкритій піщаній площі в липневу спеку."}, {"name": "Quad Bike Desert Safari (Самостійні квадроцикли для дитини 6 років)", "reason_uk": "Відхилено за правилами безпеки й віку: самостійне керування квадроциклом дозволено лише з 16 років, а рух у курному конвої з 6-річним пасажиром у липневу спеку небезпечний; замінено на приватний кондиціонований джип 4×4 із ременями безпеки."}], "emergency_medical": {"pharmacy": {"name": "El Ezaby Pharmacy — Senzo Mall Branch", "kind": "pharmacy", "address": "Safaga Rd, Senzo Mall, Ground Floor, Shops A28–A29, Hurghada, Red Sea Governorate, Egypt", "phone": "19600 / +20 2 35317347", "latitude": 27.09515, "longitude": 33.82214, "drive_minutes": 6, "maps_url": "https://www.google.com/maps/search/?api=1&query=27.095150,33.822140", "notes_uk": "Найближчий філіал провідної національної мережі аптек Єгипту El Ezaby (515+ аптек, сертифіковані ліки за державними цінами). Працює щодня 10:00–00:00, приймає картки, а також має цілодобову доставку ліків у готель через єдиний номер 19600."}, "hospital": {"name": "Nile Hospital Hurghada", "kind": "hospital_24_7", "address": "Airport Road (El-Nasr Rd), near Ring Road, Hurghada, Red Sea Governorate 20220, Egypt", "phone": " +20 122 652 4411 / +20 10 25999288", "latitude": 27.21723, "longitude": 33.81775, "drive_minutes": 18, "maps_url": "https://www.google.com/maps/search/?api=1&query=27.217230,33.817750", "notes_uk": "Багатопрофільна приватна лікарня з міжнародною акредитацією JCI та ISO, цілодобовим відділенням невідкладної допомоги (24/7 ER), педіатрією, інтенсивною терапією та англомовним персоналом. Як альтернатива ближче до готелю (13 хв, El Kawther) працює 24/7 Hurghada Medical Center (+20 120 388 2077, пряме врегулювання з європейськими страховими)."}, "emergency_number": "123 (швидка допомога), 122 (поліція), 126 (туристична поліція Єгипту), 19600 (цілодобова аптечна лінія El Ezaby)", "insurance_tip_uk": "Перед зверненням до лікаря в готелі або поїздкою до клініки ОБОВ'ЯЗКОВО зателефонуйте до асистансу вашого страхового поліса (Exim Tours / польський страховик) для отримання гарантійного листа (GOP) і направлення в партнерську клініку. Не сплачуйте завищені рахунки готівкою без погодження, не віддавайте оригінал паспорта в заставу та перевіряйте діючу речовину призначених дитині ліків."}, "scenarios": [{"scenario_id": "full", "label_uk": "Повний маршрут", "subtitle_uk": "Максимум вражень: приватний катер на Orange Bay, пустельне сафарі зі спостереженням зірок, опція приватного Луксора, Mini Egypt та вечір тата з нянею", "is_default": true}, {"scenario_id": "relaxed", "label_uk": "Спокійний режим", "subtitle_uk": "Без далеких переїздів і ранніх підйомів: аквапарк 27+22 гірок, Alba Kids Club, криті хіти (Акваріум, Музей, Kidzo) та короткі вечірні прогулянки", "is_default": false}], "fatigue_roi_audits": [{"excursion_name": "Луксор: Приватна екскурсія на авто (Карнак, Долина Царів, храм Хатшепсут)", "venue_id": "luxor-private-day-trip", "wake_up_hour": "04:30", "total_road_hours": 8.5, "rest_assessment_uk": "Критичне порушення дитячого режиму: підйом о 04:30 і старт о 05:00 позбавляють 6-річного Віктора 3–4 годин повноцінного сну. Денний перепочинок у кондиціонованому авто фрагментарний, а перебування під відкритим сонцем у Долині Царів при липневих +40..43°C створює високий ризик теплового виснаження ще до 14:00, після чого потрібен цілий наступний день відновлення.", "emotional_roi_uk": "Для тата це сильний культурно-історичний вау-ефект (Карнак і гробниці фараонів), однак для дитини 6 років у липневу спеку 40°C+ більшість гробниць і кам'яних колон швидко зливаються через втому від дороги — реальна залученість дитини триває перші 90–120 хвилин, решту 12 годин тато витрачає на підтримку настрою й гідратації сина.", "opportunity_cost_uk": "Ви віддаєте 1 повний оплачений день All Inclusive у Pickalbatros Palace (аквапарк, море 27.7°C, дитячий клуб), доплачуєте ~1310 PLN за приватне авто з гідом та втрачаєте бадьорість на ранок Дня 6, хоча в самій Хургаді за 10–25 хвилин їзди є кондиціонований Hurghada Museum (справжні мумії й саркофаги) та Mini Egypt Park.", "comparison_matrix": [{"format_name_uk": "1-денний спринт на приватному авто", "wake_up_time": "04:30", "total_road_hours": 8.5, "rest_quality_uk": "Дуже низька: 14.5 год на ногах, спека 40–43°C у Долині Царів, лише уривчастий сон у машині", "emotional_roi_uk": "Високий для тата, низький для дитини 6 років через перевтому й спеку після обіду", "opportunity_cost_uk": "Втрата 1.5 дня курортного комфорту (сам день + відновлення) та ~1310 PLN бюджету", "verdict_badge": "avoid"}, {"format_name_uk": "Поїздка з ночівлею у Луксорі (2 дні / 1 ніч)", "wake_up_time": "07:30", "total_road_hours": 8.5, "rest_quality_uk": "Середня: нормальний сон у готелі біля Нілу й поділ огляду на ранок/вечір, але дорога все одно 4+ год в один бік", "emotional_roi_uk": "Високий для тата, помірний для Віктора (додається басейн і прогулянка по Нілу на заході)", "opportunity_cost_uk": "Подвійна оплата проживання (ніч у Хургаді згорає + готель у Луксорі ~1800–2200 PLN) і мінус 2 дні моря", "verdict_badge": "caution"}, {"format_name_uk": "Відмова: локальний день (Hurghada Museum + Mini Egypt + басейн)", "wake_up_time": "08:30", "total_road_hours": 0.5, "rest_quality_uk": "Відмінна: повний нічний сон, денна сієста в номері, нульовий ризик теплового удару", "emotional_roi_uk": "Високий для обох: справжні мумії в кондиціонованому музеї + інтерактивні мініатюри пірамід + аквапарк", "opportunity_cost_uk": "Справжній Карнак відкладається на майбутню зимово-весняну поїздку, коли Віктору буде 9–10+ років", "verdict_badge": "recommended"}], "honest_recommendation_uk": "Чесна рекомендація: у липні з 6-річним Віктором краще відмовитися від 1-денного спринту в Луксор (перемкніть маршрут на «Спокійний режим» у День 5). Замість 8.5 годин дороги й +42°C у Долині Царів відвідайте кондиціонований Hurghada Museum (10 хв, справжні мумії й артефакти) та Mini Egypt Park на заході сонця — дитина отримає більше радості й знань без виснаження. Якщо ж Луксор є принциповою мрією тата, їдьте лише приватним авто з дитячим бустером, суворо без фабрик алебастру і закладіть легкий день відновлення наступного ранку."}], "flexible_events": [{"event_id": "flex-neverland-show", "title_uk": "Neverland Night Show у палаці Alf Leila Wa Leila (вечеря + шоу включено в All Inclusive)", "venue_id": "neverland-night-show", "time_slot": "19:30–22:00", "allowed_day_indices": [2, 3, 4, 5, 6, 7], "default_day_index": 3, "conflict_note_uk": "Шоу триває до 22:00 — уникайте Дня 1 (приліт), Дня 8 (виліт) та вечора перед раннім виїздом у Луксор (День 4, якщо обрано Луксор у повному сценарії). Обов'язкове бронювання на Guest Relations готелю мінімум за 24 год.", "cost_card_pln": 0, "cost_cash_pln": 40, "scenario_ids": ["full", "relaxed"]}, {"event_id": "flex-dad-little-buddha", "title_uk": "Вечір тата: Little Buddha Hurghada (лаунж і клуб 21+, з готельною нянею)", "venue_id": "little-buddha-hurghada", "time_slot": "21:30–00:30", "allowed_day_indices": [2, 4, 6], "default_day_index": 6, "conflict_note_uk": "Головні DJ-вечірки проходять у вівторок (День 6), п'ятницю (День 2) та неділю (День 4). Вечірнього дитклубу в готелі немає, тому вихід можливий виключно після бронювання платної сертифікованої няні готелю (on_request) за 24 год. Не плануйте перед раннім підйомом.", "cost_card_pln": 260, "cost_cash_pln": 110, "scenario_ids": ["full"]}], "days": [{"day_index": 1, "date_iso": "2027-07-01", "weekday_uk": "Чт", "weekday_en": "Thu", "title_uk": "Приліт, акліматизація та захищений релакс у Pickalbatros Palace", "key_badge_uk": "День прильоту · Сильний вітер (poor)", "weather": {"date_iso": "2027-07-01", "weekday_uk": "Чт", "t_max_c": 36.1, "t_min_c": 28.4, "wind_kmh": 35.9, "gusts_kmh": 57.1, "rain_mm": 0.0, "uv_index": 7.0, "sea_temp_c": 27.7, "wave_height_m": null, "sunrise_time": "05:53", "sunset_time": "19:43", "golden_hour": "18:48", "condition_uk": "Вітряно", "favorability": "poor", "is_climatology_estimate": true, "key_metric_label_uk": "Макс. температура (°C)", "key_metric_value": 36.1, "key_metric_unit": "°C", "key_metric_threshold": 34.0, "key_metric_direction": "below_is_good"}, "variants": [{"variant_id": "main", "label_uk": "Варіант 1: Основний", "summary_uk": "М'яка адаптація на території готелю без виїздів: заселення, сієста, підігрітий дитячий басейн, бронювання Neverland Show та перше міні-диско.", "activities": [{"activity_id": "d1-m1", "start_time": "10:30", "end_time": "13:00", "title_uk": "Приліт у Хургаду, приватний трансфер і заселення в Pickalbatros Palace", "description_uk": "Комфортний індивідуальний трансфер з аеропорту до готелю (~15–20 хв), отримання браслетів All Inclusive, розміщення в номері та запис на Guest Relations на безкоштовний візит у Neverland Night Show (на День 3).", "venue_id": "", "location_name": "Pickalbatros Palace Resort - Hurghada", "is_off_resort": false, "drive_minutes": 15, "maps_url": "", "category": "transfer", "cost_card_pln": 0, "cost_cash_pln": 40, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "forecast", "child_tip_uk": "Одразу покладіть купальні речі Віктора в ручну поклажу, щоб не чекати валізи після отримання браслетів.", "safety_tip_uk": "Пийте лише бутильовану воду з першої години прильоту; чайові водію трансферу та носильнику 1–2 USD готівкою."}, {"activity_id": "d1-m2", "start_time": "13:15", "end_time": "16:30", "title_uk": "Обід All Inclusive, прохолодна сієста та знайомство з дитячим басейном", "description_uk": "Перший обід у головному ресторані, обов'язковий відпочинок у кондиціонованому номері в пік спеки 36.1°C, а з 15:30 — перше купання у підігрітому дитячому басейні, захищеному корпусами від поривчастого вітру.", "venue_id": "", "location_name": "Pickalbatros Palace Resort — Дитячий басейн", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "У перший день не поспішайте на великі гірки — дайте дитині освоїтися у мілкому теплому басейні та випити достатньо води.", "safety_tip_uk": "При вітрі 35.9 км/год спека відчувається слабше, але UV 7.0 швидко обпікає шкіру — обов'язкові рашгард, панама і SPF 50+."}, {"activity_id": "d1-m3", "start_time": "17:15", "end_time": "19:15", "title_uk": "Прогулянка до готельної лагуни на golden hour та знайомство з Alba Kids Club", "description_uk": "Огляд території готелю, знайомство з локацією Alba Kids Club (група 4–8 років) та спокійна прогулянка берегом Червоного моря (27.7°C) у м'якому золотому світлі о 18:48 без далекого запливу через вітер.", "venue_id": "", "location_name": "Pickalbatros Palace Resort — Пляж і лагуна", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Покажіть Віктору дитячий клуб заздалегідь разом із вами — так завтра він піде на ранкову зміну із задоволенням.", "safety_tip_uk": "Через пориви вітру до 57 км/год на пірсі може бути хвиля — тримайтеся мілководної захищеної частини лагуни."}, {"activity_id": "d1-m4", "start_time": "19:30", "end_time": "21:00", "title_uk": "Вечеря та перше міні-диско Alba Kids Club", "description_uk": "Неспішна вечеря в одному з ресторанів курорту та веселі танці на вечірньому міні-диско орієнтовно о 20:00, після чого ранній відбій для відновлення після перельоту.", "venue_id": "", "location_name": "Pickalbatros Palace Resort — Амфітеатр", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "forecast", "child_tip_uk": "Міні-диско допомагає дитині скинути напругу після літака й швидше заснути в новому ліжку.", "safety_tip_uk": "Після перельоту краще вкласти дитину до 21:15, щоб уникнути накопичення втоми на старті відпустки."}]}, {"variant_id": "alt", "label_uk": "Варіант 2: Легкий / Альтернативний", "summary_uk": "Максимально тихий сценарій після пізнього чи виснажливого перельоту: лише номер, обід, теплий басейн і ранній сон.", "activities": [{"activity_id": "d1-a1", "start_time": "11:00", "end_time": "16:00", "title_uk": "Заселення, обід та тривалий денний сон у кондиціонованому номері", "description_uk": "Спокійне розміщення, легкий обід без перевантаження шлунка та 2–3 години повноцінного сну у прохолоді номера, перечікуючи пік вітру й спеки.", "venue_id": "", "location_name": "Pickalbatros Palace Resort", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "forecast", "child_tip_uk": "Налаштуйте кондиціонер на 24–25°C, а не на мінімум, щоб уникнути перепаду температур із вулицею.", "safety_tip_uk": "Перевірте наявність сейфа, дитячих нарукавників/жилета та аптечки з електролітами одразу після розпакування."}, {"activity_id": "d1-a2", "start_time": "16:30", "end_time": "19:00", "title_uk": "Спокійне плескання в дитячому басейні без навантажень", "description_uk": "Півтори години в теплому дитячому басейні під захистом корпусів готелю, морозиво та спокійне знайомство з територією.", "venue_id": "", "location_name": "Pickalbatros Palace Resort — Дитячий басейн", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Візьміть надувний м'яч або водні іграшки для швидкої адаптації у воді.", "safety_tip_uk": "Слідкуйте за слизькою плиткою біля бортиків басейну — зручні гумові капці обов'язкові."}, {"activity_id": "d1-a3", "start_time": "19:15", "end_time": "20:45", "title_uk": "Рання вечеря та тихий вечір без гучних шоу", "description_uk": "Вечеря в основному ресторані без очікування вечірньої анімації, спокійне читання перед сном у номері.", "venue_id": "", "location_name": "Pickalbatros Palace Resort — Ресторан", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Оберіть на перший вечір знайомі прості страви (рис, паста, курка-гриль, овочі).", "safety_tip_uk": "Не забувайте змивати сонцезахисний крем теплою водою перед сном і зволожувати шкіру дитини."}]}], "local_events_block": [{"time_slot": "20:00", "title_uk": "Вечірнє міні-диско Alba Kids Club у Pickalbatros Palace", "source_kind": "forecast", "note_uk": "Орієнтовний щоденний початок о 20:00; уточніть точну годину на інформаційній дошці біля дитячого клубу."}, {"time_slot": "21:00", "title_uk": "Вечірня шоу-програма в амфітеатрі та жива музика в барах готелю", "source_kind": "confirmed", "note_uk": "Щоденна вечірня програма на території Pickalbatros Palace."}, {"time_slot": "18:30–23:30", "title_uk": "Четверговий пік сімейних прогулянок на Hurghada Marina Boulevard", "source_kind": "confirmed", "note_uk": "Залишаємо Марину на завтра (п'ятничний пік), а сьогодні відпочиваємо від дороги та сильного вітру."}]}, {"day_index": 2, "date_iso": "2027-07-02", "weekday_uk": "Пт", "weekday_en": "Fri", "title_uk": "Акули в Grand Aquarium, аквапарк та п'ятнична набережна Marina", "key_badge_uk": "Хіт для дитини · 100% захист від спеки", "weather": {"date_iso": "2027-07-02", "weekday_uk": "Пт", "t_max_c": 37.2, "t_min_c": 29.1, "wind_kmh": 33.0, "gusts_kmh": 53.1, "rain_mm": 0.0, "uv_index": 7.0, "sea_temp_c": 27.7, "wave_height_m": null, "sunrise_time": "05:54", "sunset_time": "19:43", "golden_hour": "18:48", "condition_uk": "Вітряно", "favorability": "moderate", "is_climatology_estimate": true, "key_metric_label_uk": "Макс. температура (°C)", "key_metric_value": 37.2, "key_metric_unit": "°C", "key_metric_threshold": 34.0, "key_metric_direction": "below_is_good"}, "variants": [{"variant_id": "main", "label_uk": "Варіант 1: Основний", "summary_uk": "Найкращі незалежні від вітру локації: вранці годування акул у Grand Aquarium (5 хв), удень сієста й аквапарк, увечері прогулянка яхтовою Мариною на golden hour.", "activities": [{"activity_id": "d2-m1", "start_time": "09:30", "end_time": "12:15", "title_uk": "Hurghada Grand Aquarium + годування акул (11:00–12:00)", "description_uk": "Короткий переїзд приватним таксі (5 хв) до найбільшого акваріума Єгипту: 24-метровий підводний тунель зі скатами й акулами, критий тропічний ліс, зала скам'янілостей та міні-зоопарк. Головна подія — щоденне годування акул об 11:00.", "venue_id": "hurghada-grand-aquarium", "location_name": "Hurghada Grand Aquarium", "is_off_resort": true, "drive_minutes": 5, "maps_url": "https://www.google.com/maps/search/?api=1&query=27.134790,33.822210", "category": "family_park", "cost_card_pln": 200, "cost_cash_pln": 60, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Для 6-річного Віктора діє дитячий тариф зі знижкою 50% ($17.50) — покажіть фото паспорта на касі; підвісний місток проходьте за руку.", "safety_tip_uk": "Фотозйомка суворо без спалаху. У відкритій зоні міні-зоопарку обов'язкові панами та пляшка води, основні зали кондиціоновані."}, {"activity_id": "d2-m2", "start_time": "12:45", "end_time": "17:00", "title_uk": "Обід у готелі, обов'язкова сієста та післяобідній мега-аквапарк", "description_uk": "Перечікуємо пік спеки 37.2°C у номері після обіду, а о 15:30–17:00 тестуємо дитячі гірки Pickalbatros Palace (27 гірок) або сусіднього Beach Albatros (22 гірки, безкоштовний доступ до 17:00).", "venue_id": "", "location_name": "Pickalbatros Palace & Beach Albatros Aquapark", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Зі зростом 120 см Віктору доступні всі дитячі та більшість сімейних гірок; екстремальні дорослі труби зазвичай вимагають 125–130 см.", "safety_tip_uk": "У пік спеки 13:00–15:30 залишайтеся в приміщенні; перед виходом на гірки поновіть водостійкий SPF 50+."}, {"activity_id": "d2-m3", "start_time": "18:15", "end_time": "21:00", "title_uk": "Вечірній променад на Hurghada Marina Boulevard (golden hour 18:48)", "description_uk": "Поїздка приватним таксі (22 хв) на доглянуту пішохідну набережну яхтового порту без автотранспорту: білосніжна мечеть Ель-Міна на заході сонця, яхти з підсвіткою, дитячий міні-поїзд, морозиво та легка вечеря на свіжому повітрі.", "venue_id": "hurghada-marina-boulevard", "location_name": "Hurghada Marina Boulevard", "is_off_resort": true, "drive_minutes": 22, "maps_url": "https://www.google.com/maps/search/?api=1&query=27.225680,33.842140", "category": "food_promenade", "cost_card_pln": 180, "cost_cash_pln": 100, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "П'ятниця — найжвавіший сімейний вечір на Марині; проїзд на дитячому поїзді вздовж яхт стане хітом для 6-річного мандрівника.", "safety_tip_uk": "Охоронювана пішохідна зона, але уважно стежте за дитиною біля відкритого краю пірсів; викликайте приватне таксі або Uber/Careem без зупинок у магазинах."}]}, {"variant_id": "alt", "label_uk": "Варіант 2: Легкий / Альтернативний", "summary_uk": "Максимальна економія сил і порятунок від спеки 37.2°C: ранковий аквапарк + Alba Kids Club, денний критий парк Kidzo та вечеря в готелі.", "activities": [{"activity_id": "d2-a1", "start_time": "09:45", "end_time": "12:30", "title_uk": "Аквапарк готелю + ранкова зміна Alba Kids Club для Віктора", "description_uk": "Поки сонце ще помірне, 45 хв водних гірок, а потім Віктор іде на творчо-ігрову зміну Alba Kids Club (10:00–12:30), даруючи татові 2 години тихого відпочинку на лежаку чи в спа.", "venue_id": "", "location_name": "Pickalbatros Palace Resort — Alba Kids Club", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "У клубі діє поділ 4–8 років, тож ігри точно відповідають віку Віктора.", "safety_tip_uk": "Залиште аніматорам номер своєї кімнати та телефон із месенджером."}, {"activity_id": "d2-a2", "start_time": "13:30", "end_time": "16:30", "title_uk": "Кондиціонований ТРЦ Senzo Mall та критий парк Kidzo", "description_uk": "Лише 6 хв на таксі від готелю — прохолодний критий парк атракціонів Kidzo з м'якою зоною, автодромом і аркадами, ідеальний при 37.2°C на вулиці.", "venue_id": "senzo-mall-kidzo", "location_name": "Senzo Mall & Kidzo Indoor Park", "is_off_resort": true, "drive_minutes": 6, "maps_url": "https://www.google.com/maps/search/?api=1&query=27.095150,33.822140", "category": "family_park", "cost_card_pln": 60, "cost_cash_pln": 110, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Зі зростом 120 см Віктору доступні м'яка ігрова зона, каруселі й дитячий автодром.", "safety_tip_uk": "Обов'язково візьміть шкарпетки для ігрової зони та готівку в EGP — поповнення картки Kidzo часто приймають лише готівкою."}, {"activity_id": "d2-a3", "start_time": "19:00", "end_time": "21:15", "title_uk": "Вечеря All Inclusive, міні-диско та вечірнє шоу в амфітеатрі", "description_uk": "Повернення в готель без пізніх переїздів, ситна вечеря, танці на міні-диско о 20:00 та перегляд вечірньої програми готелю.", "venue_id": "", "location_name": "Pickalbatros Palace Resort", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Після насиченого Kidzo не затягуйте вечір — завтра найспокійніший морський день тижня.", "safety_tip_uk": "Увечері перед виходом на воду перевірте прогноз вітру на суботу разом із капітаном/організатором."}]}], "local_events_block": [{"time_slot": "11:00–12:00 / 15:00–16:00", "title_uk": "Щоденне годування акул у Hurghada Grand Aquarium", "source_kind": "confirmed", "note_uk": "Дві щоденні сесії; ранкова 11:00 ідеально вписується в основний план."}, {"time_slot": "10:00–12:30 / 15:00–16:30", "title_uk": "Денні зміни Alba Kids Club у Pickalbatros Palace", "source_kind": "confirmed", "note_uk": "Безкоштовний догляд і активності для групи 4–8 років."}, {"time_slot": "18:30–23:30", "title_uk": "П'ятничний вечірній пік на Hurghada Marina Boulevard", "source_kind": "confirmed", "note_uk": "Найбільш святкова й жива атмосфера набережної з підсвіткою яхт та дитячими розвагами."}]}, {"day_index": 3, "date_iso": "2027-07-03", "weekday_uk": "Сб", "weekday_en": "Sat", "title_uk": "Морський хіт (найспокійніший вітер) + східна казка Neverland Night Show", "key_badge_uk": "Найкраще вікно для моря · Безкоштовне шоу", "weather": {"date_iso": "2027-07-03", "weekday_uk": "Сб", "t_max_c": 37.1, "t_min_c": 29.0, "wind_kmh": 28.5, "gusts_kmh": 46.9, "rain_mm": 0.0, "uv_index": 7.0, "sea_temp_c": 27.7, "wave_height_m": null, "sunrise_time": "05:54", "sunset_time": "19:43", "golden_hour": "18:48", "condition_uk": "Вітряно", "favorability": "moderate", "is_climatology_estimate": true, "key_metric_label_uk": "Макс. температура (°C)", "key_metric_value": 37.1, "key_metric_unit": "°C", "key_metric_threshold": 34.0, "key_metric_direction": "below_is_good"}, "variants": [{"variant_id": "main", "label_uk": "Варіант 1: Основний", "summary_uk": "Використовуємо найспокійніше ранкове вікно (вітер 28.5 км/год) для Червоного моря — приватний катер на Orange Bay (Повний) або напівсубмарина (Спокійний) — а ввечері безкоштовне Neverland Night Show.", "activities": [{"activity_id": "d3-m1-full", "start_time": "08:15", "end_time": "12:45", "title_uk": "Приватний швидкісний катер на острів Orange Bay (Гіфтун)", "description_uk": "Індивідуальний вихід із Hurghada Marina без натовпу: лише 20 хв швидкісним катером до білосніжної мілководної лагуни Orange Bay (вода по коліно на сотні метрів) та коротка зупинка на кораловому рифі для снорклінгу у вашому темпі.", "venue_id": "orange-bay-private-speedboat", "location_name": "Orange Bay (Giftun Island) — Hurghada Marina", "is_off_resort": true, "drive_minutes": 20, "maps_url": "https://www.google.com/maps/search/?api=1&query=27.209060,33.926050", "category": "beach_water", "cost_card_pln": 780, "cost_cash_pln": 120, "scenario_ids": ["full"], "schedule_confidence": "confirmed", "child_tip_uk": "Лагуна Orange Bay — справжній природний басейн для 6-річної дитини; встигніть повернутися до 12:30, доки сонце не досягло максимуму.", "safety_tip_uk": "Статус дня moderate — за 12 год перевірте фактичний вітер (якщо >32 км/год, переходьте на Варіант 2). Обов'язкові дитячий рятувальний жилет, рашгард, SPF 50+ та засіб від закачування."}, {"activity_id": "d3-m1-relaxed", "start_time": "08:40", "end_time": "11:30", "title_uk": "Royal Sea Scope Semi-Submarine: кораловий риф без занурення", "description_uk": "Спокійна 2-годинна морська прогулянка (рейс 09:00–11:00) на напівсубмарині з кондиціонованим підводним оглядовим залом на глибині 3–4 м та вільним виходом на верхню палубу — без ризику перегріву чи втоми.", "venue_id": "royal-sea-scope-semi-submarine", "location_name": "Hurghada Marina Pier — Royal Sea Scope", "is_off_resort": true, "drive_minutes": 20, "maps_url": "https://www.google.com/maps/search/?api=1&query=27.225680,33.842140", "category": "beach_water", "cost_card_pln": 210, "cost_cash_pln": 90, "scenario_ids": ["relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Ідеальний формат для Віктора: риби й корали видно через панорамні вікна, сидячи в прохолодному кріслі, плюс знижка 50% для дитини 6 років.", "safety_tip_uk": "Доїжджайте до пірса приватним таксі без групового автобуса; на палубі та при опціональному снорклінгу використовуйте рятувальний жилет."}, {"activity_id": "d3-m2", "start_time": "13:15", "end_time": "17:45", "title_uk": "Обід, тривала сієста в номері та спокійне купання в тіні", "description_uk": "Повноцінне відновлення після ранкового моря: обід All Inclusive, 2–2.5 години сну або тихих ігор у прохолоді номера, а з 16:30 — легке купання біля басейну перед вечірнім шоу.", "venue_id": "", "location_name": "Pickalbatros Palace Resort", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Обов'язково вкладіть Віктора на денний відпочинок — вечірнє шоу Neverland триватиме до 22:00.", "safety_tip_uk": "Після морської солі ретельно промийте очі та шкіру дитини прісною водою й нанесіть заспокійливий крем після засмаги."}, {"activity_id": "d3-m3", "start_time": "19:00", "end_time": "22:00", "title_uk": "Neverland Night Show у східному палаці Alf Leila Wa Leila (із вечерею)", "description_uk": "Масштабний театралізовано-музичний мюзикл (50+ міжнародних артистів, фараонські декорації, підсвітка палацу, східні танці та вечеря). 1 візит із трансфером безкоштовно включено у проживання Pickalbatros Palace!", "venue_id": "neverland-night-show", "location_name": "Pickalbatros Alf Leila Wa Leila — Neverland Hurghada", "is_off_resort": true, "drive_minutes": 7, "maps_url": "https://www.google.com/maps/search/?api=1&query=27.092070,33.823620", "category": "culture", "cost_card_pln": 0, "cost_cash_pln": 40, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Віктор буде в захваті від підсвічених веж «Тисячі й однієї ночі» та динамічних танцювальних номерів; завтра вранці не ставимо раннього підйому.", "safety_tip_uk": "Якщо дитина чутлива до гучного звуку сцени, візьміть дитячі беруші та оберіть столики трохи далі від колонок."}]}, {"variant_id": "alt", "label_uk": "Варіант 2: Легкий / Альтернативний", "summary_uk": "100% захищений від вітру резерв на випадок хвилі на морі: ранковий басейн, денний критий Kidzo та вечірній кондиціонований Музей Хургади.", "activities": [{"activity_id": "d3-a1", "start_time": "09:30", "end_time": "12:00", "title_uk": "Захищений пляж готелю, підігрітий дитячий басейн і гірки", "description_uk": "Спокійний ранок на території без виїзду в відкрите море: будівництво замків у захищеній лагуні та улюблені гірки аквапарку до спеки.", "venue_id": "", "location_name": "Pickalbatros Palace Resort", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Для різноманітності пройдіться на сусідній Beach Albatros Aquapark (сеанс 10:00–12:00).", "safety_tip_uk": "Поновлюйте сонцезахисний крем кожні 2 години та одразу після виходу з води."}, {"activity_id": "d3-a2", "start_time": "13:00", "end_time": "16:30", "title_uk": "Обід, сієста та ігри в критому кондиціонованому Kidzo (Senzo Mall)", "description_uk": "Смачний обід, перепочинок та поїздка на 2 години в критий парк розваг Kidzo у 6 хвилинах від готелю.", "venue_id": "senzo-mall-kidzo", "location_name": "Senzo Mall & Kidzo Indoor Park", "is_off_resort": true, "drive_minutes": 6, "maps_url": "https://www.google.com/maps/search/?api=1&query=27.095150,33.822140", "category": "family_park", "cost_card_pln": 60, "cost_cash_pln": 110, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "У ТРЦ також є великий гіпермаркет Spinneys із фіксованими цінами на соки, фрукти та іграшки.", "safety_tip_uk": "Візьміть шкарпетки для ігрової зони Kidzo та дрібні єгипетські фунти."}, {"activity_id": "d3-a3", "start_time": "17:30", "end_time": "19:30", "title_uk": "Hurghada Museum у прохолодному вечірньому слоті + вечеря в готелі", "description_uk": "Компактна 75-хвилинна прогулянка кондиціонованими залами державного музею (мумії, саркофаги, скарби фараонів, 10 хв на таксі) замість вечірнього шоу або перед пізньою вечерею в готелі.", "venue_id": "hurghada-museum", "location_name": "Hurghada Museum", "is_off_resort": true, "drive_minutes": 10, "maps_url": "https://www.google.com/maps/search/?api=1&query=27.159770,33.821430", "category": "culture", "cost_card_pln": 45, "cost_cash_pln": 65, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Перетворіть огляд на квест: знайти найцікавіший саркофаг, золоту статуетку кота й бюст цариці Мерітамон.", "safety_tip_uk": "На першому поверсі проходьте одразу до музейних залів, оминаючи приватні сувенірні лавки."}]}], "local_events_block": [{"time_slot": "19:30–22:00", "title_uk": "Neverland Night Show у Pickalbatros Alf Leila Wa Leila", "source_kind": "confirmed", "note_uk": "Безкоштовний 1 візит за програмою All Inclusive; підтвердіть час подачі трансферу на Guest Relations."}, {"time_slot": "10:00–12:00 / 13:00–17:00", "title_uk": "Сеанси аквапарку сусіднього Beach Albatros (22 гірки)", "source_kind": "confirmed", "note_uk": "Вільний доступ для гостей Pickalbatros Palace."}, {"time_slot": "20:00", "title_uk": "Міні-диско Alba Kids Club", "source_kind": "forecast", "note_uk": "Сьогодні пропускаємо заради масштабного вечірнього шоу Neverland."}]}, {"day_index": 4, "date_iso": "2027-07-04", "weekday_uk": "Нд", "weekday_en": "Sun", "title_uk": "Лінивий ранок в аквапарку + захід сонця й телескопи в пустелі (або Mini Egypt)", "key_badge_uk": "Golden hour 18:48 · Без дитклубу (Нд)", "weather": {"date_iso": "2027-07-04", "weekday_uk": "Нд", "t_max_c": 35.9, "t_min_c": 28.3, "wind_kmh": 29.0, "gusts_kmh": 47.6, "rain_mm": 0.0, "uv_index": 7.0, "sea_temp_c": 27.7, "wave_height_m": null, "sunrise_time": "05:54", "sunset_time": "19:43", "golden_hour": "18:48", "condition_uk": "Вітряно", "favorability": "moderate", "is_climatology_estimate": true, "key_metric_label_uk": "Макс. температура (°C)", "key_metric_value": 35.9, "key_metric_unit": "°C", "key_metric_threshold": 34.0, "key_metric_direction": "below_is_good"}, "variants": [{"variant_id": "main", "label_uk": "Варіант 1: Основний", "summary_uk": "Пізній підйом після шоу Neverland, ранкові гірки аквапарку, прохолодна сієста та чарівний вечір на golden hour: приватний джип із телескопами (Повний) або Mini Egypt Park (Спокійний).", "activities": [{"activity_id": "d4-m1", "start_time": "09:30", "end_time": "12:00", "title_uk": "Пізній сніданок і ранковий сеанс в аквапарку Beach Albatros (22 гірки)", "description_uk": "Виспавшись після вчорашнього вечора, неспішно снідаємо та проводимо 2 активні години на гірках сусіднього Beach Albatros (ранкова сесія 10:00–12:00) і Palace. У неділю Alba Kids Club зазвичай має вихідний, тож це повноцінний спільний час тата й сина.", "venue_id": "", "location_name": "Beach Albatros & Pickalbatros Palace Aquapark", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Найменше черг на гірки саме з 10:00 до 11:00; чергуйте катання з відпочинком у тіні.", "safety_tip_uk": "Не забувайте пити воду кожні 30 хвилин і носити сонцезахисну футболку."}, {"activity_id": "d4-m2", "start_time": "12:30", "end_time": "14:45", "title_uk": "Обід All Inclusive та прохолодний денний перепочинок", "description_uk": "Ситний обід і спокійний відпочинок у номері в найспекотніші години дня, підготовка закритого взуття, хустин та води для передвечірнього виїзду.", "venue_id": "", "location_name": "Pickalbatros Palace Resort", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Дайте дитині полежати бодай годину з книжкою чи мультфільмом перед вечірньою пригодою.", "safety_tip_uk": "Перевірте заряд телефона й павербанка для вечірніх фото на заході сонця."}, {"activity_id": "d4-m3-full", "start_time": "15:00", "end_time": "20:30", "title_uk": "Приватне сафарі 4×4 у Східній пустелі + захід сонця та телескопи", "description_uk": "Індивідуальний виїзд кондиціонованим джипом 4×4 без конвоїв квадроциклів: панорамні пустельні пагорби на golden hour (18:48) і захід сонця (19:43), бедуїнський чай, коротка прогулянка на верблюді, вечеря BBQ та спостереження планет і сузір'їв у справжній телескоп.", "venue_id": "desert-jeep-stargazing-safari", "location_name": "Eastern Desert Safari Area", "is_off_resort": true, "drive_minutes": 25, "maps_url": "https://www.google.com/maps/search/?api=1&query=27.145000,33.720000", "category": "excursion", "cost_card_pln": 880, "cost_cash_pln": 90, "scenario_ids": ["full"], "schedule_confidence": "confirmed", "child_tip_uk": "Дивитися на кратери Місяця й планети через телескоп у темній пустелі — незабутній «космічний» захват для 6-річного дослідника.", "safety_tip_uk": "Суворо без квадроциклів! Заздалегідь підтвердіть справні ремені безпеки на задньому сидінні джипа, візьміть закриті кросівки, арафатку від пилу та легку кофту після заходу сонця."}, {"activity_id": "d4-m3-relaxed", "start_time": "16:30", "end_time": "19:00", "title_uk": "Mini Egypt Park у Макаді-Бей у м'якому передвечірньому світлі", "description_uk": "Індивідуальний виїзд на авто (25 хв) до парку мініатюр: 55+ деталізованих макетів пірамід Гізи, Сфінкса, Карнака й Абу-Сімбел у масштабі 1:25. Весь Єгипет за 1.5 години без спеки та виснажливих переїздів, із красивими фото на golden hour (18:48).", "venue_id": "mini-egypt-park", "location_name": "Mini Egypt Park (Makadi Bay)", "is_off_resort": true, "drive_minutes": 25, "maps_url": "https://www.google.com/maps/search/?api=1&query=26.987360,33.856560", "category": "family_park", "cost_card_pln": 250, "cost_cash_pln": 120, "scenario_ids": ["relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Віктор зможе «перерости» піраміди й Сфінкса на фото та легко запам'ятати головні пам'ятки Єгипту в ігровій формі.", "safety_tip_uk": "Територія відкрита майже без тіні — обов'язково виїжджайте не раніше 16:30, майте панами, окуляри, SPF 50+ і запас води."}, {"activity_id": "d4-m4-relaxed", "start_time": "19:30", "end_time": "21:15", "title_uk": "Повернення в готель, вечеря All Inclusive та жива музика", "description_uk": "Спокійна вечеря в готелі після прогулянки та приємна жива музика в лаунжі перед сном.", "venue_id": "", "location_name": "Pickalbatros Palace Resort", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Поговоріть за вечерею, який макет у Mini Egypt сподобався найбільше — завтра побачите справжні артефакти в музеї!", "safety_tip_uk": "Зволожте шкіру після сонця та підготуйте легкий одяг на наступний день."}]}, {"variant_id": "alt", "label_uk": "Варіант 2: Легкий / Альтернативний", "summary_uk": "Захищений від пилу та спеки день: готельні басейни вранці, сієста вдень і кондиціонований Музей Хургади надвечір.", "activities": [{"activity_id": "d4-a1", "start_time": "09:30", "end_time": "12:00", "title_uk": "Спокійне купання в теплому морі та підігрітому дитячому басейні", "description_uk": "Неспішний недільний ранок на території готелю, снорклінг із маскою біля мілководдя та ігри у воді без жодних переїздів.", "venue_id": "", "location_name": "Pickalbatros Palace Resort", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "У неділю Alba Kids Club має вихідний — влаштуйте міні-змагання з плавання або пошуку черепашок.", "safety_tip_uk": "Для заходу в море біля рифових ділянок використовуйте аквашузи (коралові капці)."}, {"activity_id": "d4-a2", "start_time": "12:30", "end_time": "16:45", "title_uk": "Обід, тривала сієста та настільні ігри в кондиціонованому лобі", "description_uk": "Комфортна перерва в найспекотніший період дня з десертами, прохолодними напоями та спокійним відпочинком.", "venue_id": "", "location_name": "Pickalbatros Palace Resort", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Візьміть із дому компактну карткову гру (Uno, Dobble) для таких затишних пауз.", "safety_tip_uk": "Уникайте крижаних напоїв із великою кількістю льоду, щоб не застудити горло дитині."}, {"activity_id": "d4-a3", "start_time": "17:30", "end_time": "19:30", "title_uk": "Hurghada Museum: скарби фараонів у прохолоді кондиціонера", "description_uk": "Вечірній візит (10 хв на таксі) до сучасного державного музею з 2000 артефактів, муміями й бюстом цариці Мерітамон, після чого повернення на вечерю в готель.", "venue_id": "hurghada-museum", "location_name": "Hurghada Museum", "is_off_resort": true, "drive_minutes": 10, "maps_url": "https://www.google.com/maps/search/?api=1&query=27.159770,33.821430", "category": "culture", "cost_card_pln": 45, "cost_cash_pln": 65, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Експозиція на одному поверсі легко проходиться за годину; для 6-річного Віктора діє дитячий квиток 150 EGP за копією паспорта.", "safety_tip_uk": "Фото на смартфон без спалаху безкоштовне; у залах прохолодно, тож перевдягніть дитину в суху футболку."}]}], "local_events_block": [{"time_slot": "Увесь день", "title_uk": "Вихідний день Alba Kids Club (зазвичай неділя)", "source_kind": "forecast", "note_uk": "Клуб працює 6 днів на тиждень; ранкової та денної здачі дитини в неділю не плануємо."}, {"time_slot": "10:00–12:00 / 13:00–17:00", "title_uk": "Щоденні сеанси аквапарку Beach Albatros (22 гірки)", "source_kind": "confirmed", "note_uk": "Безкоштовний вхід для гостей Pickalbatros Palace."}, {"time_slot": "23:00–04:00", "title_uk": "Недільна DJ-вечірка в Little Buddha Hurghada (21+)", "source_kind": "confirmed", "note_uk": "Одна з пікових ночей клубу (альтернативний слот для вечора тата з нянею, якщо не їхати на сафарі чи в Луксор)."}]}, {"day_index": 5, "date_iso": "2027-07-05", "weekday_uk": "Пн", "weekday_en": "Mon", "title_uk": "Культурний день Єгипту: приватний Луксор (Повний) vs Музей Хургади (Спокійний)", "key_badge_uk": "Найпрохолодніший день (35.0°C) · Аудит втоми", "weather": {"date_iso": "2027-07-05", "weekday_uk": "Пн", "t_max_c": 35.0, "t_min_c": 27.6, "wind_kmh": 33.8, "gusts_kmh": 54.2, "rain_mm": 0.0, "uv_index": 7.0, "sea_temp_c": 27.7, "wave_height_m": null, "sunrise_time": "05:55", "sunset_time": "19:43", "golden_hour": "18:48", "condition_uk": "Вітряно", "favorability": "moderate", "is_climatology_estimate": true, "key_metric_label_uk": "Макс. температура (°C)", "key_metric_value": 35.0, "key_metric_unit": "°C", "key_metric_threshold": 34.0, "key_metric_direction": "below_is_good"}, "variants": [{"variant_id": "main", "label_uk": "Варіант 1: Основний", "summary_uk": "У «Повному маршруті» — опція приватної екскурсії в Луксор (із чесним аудитом втоми), а в «Спокійному режимі» — комфортний день із Alba Kids Club та кондиціонованим Музеєм Хургади.", "activities": [{"activity_id": "d5-m1-full", "start_time": "05:00", "end_time": "19:30", "title_uk": "Захищений курортний відпочинок у Pickalbatros Palace Resort - Hurghada", "description_uk": "Перенесено на захищені/криті зони готелю з урахуванням погоди, графіка роботи та безпеки 1+1.", "venue_id": "", "location_name": "Karnak Temple & Valley of the Kings, Luxor", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["full"], "schedule_confidence": "confirmed", "child_tip_uk": "Замовте ланч-бокси на ресепшн напередодні, візьміть подушку в авто, аудіоказки про фараонів і скоротіть огляд у Долині Царів до 2 прохолодніших гробниць.", "safety_tip_uk": "Обов'язково вимагайте дитяче автокрісло/бустер, беріть 2+ л води на кожного, електроліти, парасольку від сонця та завчасно забороніть гіду будь-які шопінг-зупинки."}, {"activity_id": "d5-m2-full", "start_time": "19:35", "end_time": "20:20", "title_uk": "Повернення в готель, прохолодний душ і відновлення", "description_uk": "Спокійний перепочинок у номері після довгої дороги без поспіху, зміна одягу та регідратація.", "venue_id": "", "location_name": "Pickalbatros Palace Resort", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["full"], "schedule_confidence": "forecast", "child_tip_uk": "Перевірте температуру та самопочуття Віктора після спекотного дня, дайте склянку води з електролітами.", "safety_tip_uk": "Завтра (День 6) свідомо заплановано пізній ранок без ранніх підйомів для повного відновлення."}, {"activity_id": "d5-m3-full", "start_time": "20:25", "end_time": "21:30", "title_uk": "Легка пізня вечеря в готелі та ранній сон", "description_uk": "Швидка вечеря у головному ресторані та відбій без вечірніх шоу, щоб дитина компенсувала недосип.", "venue_id": "", "location_name": "Pickalbatros Palace Resort — Ресторан", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["full"], "schedule_confidence": "confirmed", "child_tip_uk": "Оберіть легкі теплі страви та фрукти без переїдання перед сном.", "safety_tip_uk": "Вимкніть будильники на завтра — дайте організму поспати мінімум 10 годин."}, {"activity_id": "d5-m1-relaxed", "start_time": "09:45", "end_time": "12:30", "title_uk": "Ранкова зміна Віктора в Alba Kids Club + час релаксу для тата", "description_uk": "Поки Віктор бере участь у командних іграх і майстер-класах Alba Kids Club (10:00–12:30, група 4–8 років), тато отримує 2.5 години повноцінного відпочинку на пляжі, у басейні чи в спа готелю.", "venue_id": "", "location_name": "Pickalbatros Palace Resort — Alba Kids Club", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Понеділок — старт нового тижня анімації, у клубі свіжі квести й ігри.", "safety_tip_uk": "Нанесіть дитині SPF 50+ і дайте панаму перед передачею аніматорам."}, {"activity_id": "d5-m2-relaxed", "start_time": "13:00", "end_time": "16:45", "title_uk": "Спільний обід, сієста та післяобідні гірки аквапарку", "description_uk": "Неспішний обід, 2 години відпочинку в прохолоді номера та активне катання на гірках Pickalbatros Palace після 15:30.", "venue_id": "", "location_name": "Pickalbatros Palace Resort", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Чудовий баланс: активна гра у воді без жодної дорожньої втоми.", "safety_tip_uk": "Пийте достатньо води й уникайте бігу по мокрій плитці біля басейнів."}, {"activity_id": "d5-m3-relaxed", "start_time": "17:15", "end_time": "19:15", "title_uk": "Hurghada Museum: розумна заміна Луксору (10 хв, кондиціонер)", "description_uk": "Замість 8.5 годин дороги — 10 хвилин на таксі до державного Музею старожитностей Хургади: справжні мумії, розписні саркофаги, скарби затонулого корабля та бюст цариці Мерітамон у комфортній прохолоді.", "venue_id": "hurghada-museum", "location_name": "Hurghada Museum", "is_off_resort": true, "drive_minutes": 10, "maps_url": "https://www.google.com/maps/search/?api=1&query=27.159770,33.821430", "category": "culture", "cost_card_pln": 45, "cost_cash_pln": 65, "scenario_ids": ["relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "60–90 хвилин вистачає ідеально, щоб Віктор роздивився мумії й залишився в захваті, а не втомленим.", "safety_tip_uk": "Візьміть копію паспорта дитини для пільгового квитка (150 EGP); фото на телефон без спалаху."}, {"activity_id": "d5-m4-relaxed", "start_time": "19:45", "end_time": "21:15", "title_uk": "Вечеря All Inclusive та міні-диско о 20:00", "description_uk": "Смачна вечеря в готелі та улюблені танці на міні-диско в амфітеатрі.", "venue_id": "", "location_name": "Pickalbatros Palace Resort", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["relaxed"], "schedule_confidence": "forecast", "child_tip_uk": "Після музею запитайте Віктора, що б він поклав у свою «капсулу часу» — чудова гра за вечерею.", "safety_tip_uk": "Завтра вітряний день (poor), тож попередьте на ресепшн про запит на няню на вечір вівторка, якщо плануєте Little Buddha."}]}, {"variant_id": "alt", "label_uk": "Варіант 2: Легкий / Альтернативний", "summary_uk": "Рекомендована заміна Луксору для обох сценаріїв: ранковий дитклуб + релакс тата, сієста та вечірній кондиціонований Hurghada Museum.", "activities": [{"activity_id": "d5-a1", "start_time": "09:45", "end_time": "12:30", "title_uk": "Alba Kids Club для Віктора (10:00–12:30) і спокійний ранок тата", "description_uk": "Комфортний ранок без раннього підйому: дитина грається з однолітками в клубі, а тато відпочиває біля басейну чи в спа.", "venue_id": "", "location_name": "Pickalbatros Palace Resort — Alba Kids Club", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Якщо дитина не хоче залишатися надовго, можна забрати її о 11:30 на морозиво.", "safety_tip_uk": "Переконайтеся, що в дитини є пляшка води й головний убір."}, {"activity_id": "d5-a2", "start_time": "13:00", "end_time": "16:45", "title_uk": "Обід, тривала сієста та ігри в дитячому басейні", "description_uk": "Повний перепочинок у спекотні години та легке купання після 15:30.", "venue_id": "", "location_name": "Pickalbatros Palace Resort", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Ідеальний ритм для відновлення сил у середині 8-денної відпустки.", "safety_tip_uk": "Оновіть SPF 50+ перед виходом до басейну після обіду."}, {"activity_id": "d5-a3", "start_time": "17:15", "end_time": "19:15", "title_uk": "Hurghada Museum (10 хв) + спокійна вечеря в готелі", "description_uk": "Справжні єгипетські мумії, золоті прикраси та статуї фараонів у прохолодному сучасному музеї, після чого повернення на вечерю й міні-диско.", "venue_id": "hurghada-museum", "location_name": "Hurghada Museum", "is_off_resort": true, "drive_minutes": 10, "maps_url": "https://www.google.com/maps/search/?api=1&query=27.159770,33.821430", "category": "culture", "cost_card_pln": 45, "cost_cash_pln": 65, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Компактний формат гарантує максимум інтересу без жодного перенасичення.", "safety_tip_uk": "Оминайте приватні сувенірні крамнички на вході — проходьте одразу до кас музею."}]}], "local_events_block": [{"time_slot": "10:00–12:30 / 15:00–16:30", "title_uk": "Зміни Alba Kids Club (група 4–8 років)", "source_kind": "confirmed", "note_uk": "Ідеальне вікно для 2.5 год вільного відпочинку тата в «Спокійному режимі»."}, {"time_slot": "20:00", "title_uk": "Вечірнє міні-диско та анімаційне шоу о 21:00", "source_kind": "forecast", "note_uk": "Проводиться щовечора в амфітеатрі Pickalbatros Palace."}]}, {"day_index": 6, "date_iso": "2027-07-06", "weekday_uk": "Вт", "weekday_en": "Tue", "title_uk": "Вітряний день (poor): відновлення, критий Kidzo та вечір тата (з нянею)", "key_badge_uk": "Сильний вітер (poor) · 100% криті локації", "weather": {"date_iso": "2027-07-06", "weekday_uk": "Вт", "t_max_c": 35.3, "t_min_c": 27.8, "wind_kmh": 35.8, "gusts_kmh": 57.0, "rain_mm": 0.0, "uv_index": 7.0, "sea_temp_c": 27.7, "wave_height_m": null, "sunrise_time": "05:55", "sunset_time": "19:43", "golden_hour": "18:48", "condition_uk": "Вітряно", "favorability": "poor", "is_climatology_estimate": true, "key_metric_label_uk": "Макс. температура (°C)", "key_metric_value": 35.3, "key_metric_unit": "°C", "key_metric_threshold": 34.0, "key_metric_direction": "below_is_good"}, "variants": [{"variant_id": "main", "label_uk": "Варіант 1: Основний", "summary_uk": "Через пориви вітру 57 км/год жодного відкритого моря: спокійний ранок у готелі, порятунок у критому парку Kidzo (6 хв), а після сну дитини — вечір тата в Little Buddha (Повний, з нянею).", "activities": [{"activity_id": "d6-m1", "start_time": "09:45", "end_time": "12:30", "title_uk": "Пізній сніданок, захищені басейни або Alba Kids Club", "description_uk": "Ідеальний спокійний ранок після вчорашнього дня: плавання в захищеному від вітру дитячому басейні або творча зміна Віктора в Alba Kids Club (10:00–12:30), поки тато відпочиває та підтверджує вечірню няню на Guest Relations.", "venue_id": "", "location_name": "Pickalbatros Palace Resort", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Сьогодні не поспішаємо на відкритий пляж — у внутрішньому дворі басейнів значно затишніше й немає піску в очі.", "safety_tip_uk": "При поривах 57 км/год на пляжі можливий червоний прапор; залишайтеся біля захищених басейнів."}, {"activity_id": "d6-m2", "start_time": "13:30", "end_time": "16:30", "title_uk": "Senzo Mall & Kidzo Indoor Park: критий рай атракціонів", "description_uk": "Короткий переїзд (6 хв) у великий кондиціонований ТРЦ: 30+ атракціонів у критому парку Kidzo (автодром, м'яка ігрова зона, аркади), плюс можливість купити манго, фініки й сувеніри за фіксованими цінами в гіпермаркеті Spinneys.", "venue_id": "senzo-mall-kidzo", "location_name": "Senzo Mall & Kidzo Indoor Park", "is_off_resort": true, "drive_minutes": 6, "maps_url": "https://www.google.com/maps/search/?api=1&query=27.095150,33.822140", "category": "family_park", "cost_card_pln": 60, "cost_cash_pln": 110, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Віктор зі зростом 120 см може кататися майже на всіх дитячих атракціонах і в м'якій зоні — чудова розрядка у вітряний день.", "safety_tip_uk": "Візьміть шкарпетки для м'якої зони Kidzo та готівку EGP для поповнення ігрової картки (у Spinneys і кафе працюють картки)."}, {"activity_id": "d6-m3", "start_time": "18:30", "end_time": "20:45", "title_uk": "Вечеря All Inclusive, міні-диско та вкладання Віктора спати", "description_uk": "Спільна вечеря, веселе міні-диско о 20:00 і спокійний перехід до сну в номері (у «Повному маршруті» — знайомство дитини із сертифікованою нянею готелю за 30 хв до сну).", "venue_id": "", "location_name": "Pickalbatros Palace Resort", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "forecast", "child_tip_uk": "Якщо замовляєте няню, познайомте її з Віктором до засинання, щоб дитина почувалася впевнено й безпечно.", "safety_tip_uk": "Уточніть на ресепшн точний погодинний тариф няні (on_request) та залиште свій номер WhatsApp."}, {"activity_id": "d6-m4-full", "start_time": "21:30", "end_time": "00:30", "title_uk": "Вечір тата: Little Buddha Hurghada (21+, вівторковий DJ-сет)", "description_uk": "Вихід виключно для тата на знаменитий азійський лаунж-ресторан і клуб мережі Buddha-Bar на променаді Ель-Мамша (14 хв на таксі): авторські коктейлі, суші, стильна тераса та фірмова вівторкова DJ-вечірка.", "venue_id": "little-buddha-hurghada", "location_name": "Little Buddha Hurghada (El Mamsha)", "is_off_resort": true, "drive_minutes": 14, "maps_url": "https://www.google.com/maps/search/?api=1&query=27.187500,33.830830", "category": "dad_evening", "cost_card_pln": 260, "cost_cash_pln": 110, "scenario_ids": ["full"], "schedule_confidence": "confirmed", "child_tip_uk": "Локація суворо 21+ (не для дітей) — можлива лише з попередньо заброньованою платною готельною нянею. Завтра старт не раніше 10:30!", "safety_tip_uk": "Майте фото паспорта для входу, дотримуйтесь smart-casual дрес-коду, повертайтеся приватним таксі або Uber/Careem."}, {"activity_id": "d6-m4-relaxed", "start_time": "21:00", "end_time": "22:15", "title_uk": "Вечірнє шоу в амфітеатрі та коктейль на терасі готелю", "description_uk": "Без виїзду та без замовлення няні: приємний вечір на території Pickalbatros Palace із живою музикою й прохолодними напоями.", "venue_id": "", "location_name": "Pickalbatros Palace Resort — Лаунж", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Спокійний сімейний вечір дозволяє всім гарно виспатися перед фінальним повним днем.", "safety_tip_uk": "Після вітряного дня промийте дитині ніс сольовим спреєм, щоб прибрати дрібний пустельний пил."}]}, {"variant_id": "alt", "label_uk": "Варіант 2: Легкий / Альтернативний", "summary_uk": "Повний день на території Pickalbatros Palace без жодних таксі: басейни, дитклуб, сієста, аквапарк та вечірнє шоу.", "activities": [{"activity_id": "d6-a1", "start_time": "10:00", "end_time": "12:30", "title_uk": "Alba Kids Club і захищений релакс біля басейну", "description_uk": "Віктор грається у ранковій зміні клубу, а тато насолоджується книжкою, кавою чи масажем у готельному спа.", "venue_id": "", "location_name": "Pickalbatros Palace Resort", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "День без переїздів чудово перезавантажує нервову систему 6-річної дитини.", "safety_tip_uk": "Уникайте тривалого перебування на відкритому пірсі під час сильного вітру."}, {"activity_id": "d6-a2", "start_time": "13:00", "end_time": "17:00", "title_uk": "Обід, тривала сієста та післяобідня зміна Alba Kids Club або гірки", "description_uk": "Відпочинок у прохолоді номера, а о 15:00–16:30 — денна зміна в дитячому клубі або улюблені водні гірки готелю.", "venue_id": "", "location_name": "Pickalbatros Palace Resort", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "О 16:30 зазирніть за морозивом біля басейну.", "safety_tip_uk": "Поновлюйте SPF 50+ навіть якщо сильний вітер створює ілюзію прохолоди."}, {"activity_id": "d6-a3", "start_time": "19:00", "end_time": "21:30", "title_uk": "Тематична вечеря, міні-диско та жива музика", "description_uk": "Затишний вечір у ресторані готелю, танці на міні-диско о 20:00 та перегляд вечірнього шоу.", "venue_id": "", "location_name": "Pickalbatros Palace Resort", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Спробуйте разом новий тематичний ресторан готелю (італійський чи азійський за програмою All Inclusive).", "safety_tip_uk": "Перевірте прогноз вітру на завтрашній ранок, якщо плануєте рейс напівсубмарини."}]}], "local_events_block": [{"time_slot": "10:00–12:30 / 15:00–16:30", "title_uk": "Денні зміни Alba Kids Club у Pickalbatros Palace", "source_kind": "confirmed", "note_uk": "Чудова крита/тіньова альтернатива у вітряний день."}, {"time_slot": "20:00 / 21:00", "title_uk": "Міні-диско та вечірнє шоу в амфітеатрі готелю", "source_kind": "forecast", "note_uk": "Щовечірня сімейна програма."}, {"time_slot": "23:00–04:00", "title_uk": "Вівторкова DJ-вечірка в Little Buddha Hurghada (21+)", "source_kind": "confirmed", "note_uk": "Одна з головних клубних ночей тижня — ідеально підходить для вечора тата з бронюванням готельної няні."}]}, {"day_index": 7, "date_iso": "2027-07-07", "weekday_uk": "Ср", "weekday_en": "Wed", "title_uk": "Фінальні хіти: напівсубмарина й Mini Egypt Park (або прощальний релакс)", "key_badge_uk": "Останній повний день · Golden hour 18:48", "weather": {"date_iso": "2027-07-07", "weekday_uk": "Ср", "t_max_c": 36.5, "t_min_c": 28.6, "wind_kmh": 32.1, "gusts_kmh": 51.9, "rain_mm": 0.0, "uv_index": 7.0, "sea_temp_c": 27.7, "wave_height_m": null, "sunrise_time": "05:56", "sunset_time": "19:43", "golden_hour": "18:48", "condition_uk": "Вітряно", "favorability": "moderate", "is_climatology_estimate": true, "key_metric_label_uk": "Макс. температура (°C)", "key_metric_value": 36.5, "key_metric_unit": "°C", "key_metric_threshold": 34.0, "key_metric_direction": "below_is_good"}, "variants": [{"variant_id": "main", "label_uk": "Варіант 1: Основний", "summary_uk": "У «Повному маршруті» — спокійний старт о 10:30 на напівсубмарину Royal Sea Scope та передвечірній Mini Egypt Park на golden hour; у «Спокійному» — прощальний мега-аквапарк і море.", "activities": [{"activity_id": "d7-m1-full", "start_time": "10:30", "end_time": "13:15", "title_uk": "Royal Sea Scope Semi-Submarine (рейс 11:00–13:00)", "description_uk": "Комфортний пізній старт після вчорашнього вечора тата: 20 хв на таксі до пірса Hurghada Marina та 2-годинна прогулянка на напівсубмарині з кондиціонованим підводним відсіком на глибині 3–4 м — рифи й різнокольорові риби без жодного напруження.", "venue_id": "royal-sea-scope-semi-submarine", "location_name": "Hurghada Marina Pier — Royal Sea Scope", "is_off_resort": true, "drive_minutes": 20, "maps_url": "https://www.google.com/maps/search/?api=1&query=27.225680,33.842140", "category": "beach_water", "cost_card_pln": 210, "cost_cash_pln": 90, "scenario_ids": ["full"], "schedule_confidence": "confirmed", "child_tip_uk": "Для дитини 6 років діє знижка 50%; оглядовий відсік кондиціонований і не занурюється під воду, тож безпечно й затишно.", "safety_tip_uk": "За вітру >32 км/год уточніть комфортність хвилі напередодні; при сильному хвилюванні переходьте на Варіант 2. Доїжджайте приватним таксі."}, {"activity_id": "d7-m1-relaxed", "start_time": "09:45", "end_time": "12:30", "title_uk": "Прощальний ранок у мега-аквапарку та Alba Kids Club", "description_uk": "Заключні заїзди на улюблених гірках Pickalbatros Palace і Beach Albatros або прощальна зустріч із друзями в Alba Kids Club (10:00–12:30).", "venue_id": "", "location_name": "Pickalbatros Palace Resort", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Дозвольте Віктору самому обрати топ-3 улюблені гірки цього тижня.", "safety_tip_uk": "Пийте багато води й не пропускайте захист SPF 50+."}, {"activity_id": "d7-m2", "start_time": "13:30", "end_time": "16:00", "title_uk": "Обід All Inclusive, сієста та попереднє пакування валіз", "description_uk": "Спокійний обід, відпочинок у прохолоді номера та неквапливе складання основної частини речей, щоб завтрашній ранок вильоту був без стресу.", "venue_id": "", "location_name": "Pickalbatros Palace Resort", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Перевірте під ліжком і в шафах усі дитячі іграшки, окуляри для плавання та шкарпетки.", "safety_tip_uk": "Залиште на завтра комплект легкого одягу в літак, паспорти та купальні речі у швидкому доступі."}, {"activity_id": "d7-m3-full", "start_time": "16:15", "end_time": "19:00", "title_uk": "Mini Egypt Park у Макаді-Бей на golden hour (18:48)", "description_uk": "Приватна поїздка (25 хв) до освітнього парку мініатюр: 55+ деталізованих макетів пірамід Гізи, Сфінкса, Карнака й Александрійського маяка в масштабі 1:25. М'яке передвечірнє сонце робить фото казковими.", "venue_id": "mini-egypt-park", "location_name": "Mini Egypt Park (Makadi Bay)", "is_off_resort": true, "drive_minutes": 25, "maps_url": "https://www.google.com/maps/search/?api=1&query=26.987360,33.856560", "category": "family_park", "cost_card_pln": 250, "cost_cash_pln": 120, "scenario_ids": ["full"], "schedule_confidence": "confirmed", "child_tip_uk": "Чудове фінальне закріплення вражень про Єгипет: за 90 хвилин Віктор побачить усі дива країни поруч із собою.", "safety_tip_uk": "На відкритій території обов'язкові головні убори, вода та SPF 50+ навіть після 16:30."}, {"activity_id": "d7-m3-relaxed", "start_time": "16:30", "end_time": "19:00", "title_uk": "Прощальне купання в Червоному морі (27.7°C) на golden hour", "description_uk": "Останній повний вечір на пляжі готелю: тепла прозора вода, сімейна фотосесія на golden hour (18:48), морозиво та спокійне прощання з морем.", "venue_id": "", "location_name": "Pickalbatros Palace Resort — Пляж", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Зробіть фото на згадку на тому самому місці, де фотографувалися в перший день.", "safety_tip_uk": "Помийте й добре висушіть на балконі аквашузи та рашгарди до ранку."}, {"activity_id": "d7-m4", "start_time": "19:30", "end_time": "21:30", "title_uk": "Прощальна вечеря All Inclusive, фінальне міні-диско та вечірнє шоу", "description_uk": "Святкова завершальна вечеря улюбленими стравами, прощальні танці на міні-диско о 20:00 та перевірка часу завтрашнього трансферу на ресепшн.", "venue_id": "", "location_name": "Pickalbatros Palace Resort", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Згадайте за вечерею топ-3 найкрутіші моменти відпустки (акули, гірки, катер чи зорі!).", "safety_tip_uk": "Підтвердіть на ресепшн час виїзду приватного трансферу в аеропорт і можливість пізнього чек-ауту, якщо рейс вечірній."}]}, {"variant_id": "alt", "label_uk": "Варіант 2: Легкий / Альтернативний", "summary_uk": "Максимальний комфорт перед дорогою додому: ранкові гірки + сувеніри в Senzo Mall Spinneys, сієста та прощальний вечір на курорті.", "activities": [{"activity_id": "d7-a1", "start_time": "10:00", "end_time": "12:30", "title_uk": "Улюблені гірки та швидкий сувенірний шопінг у Senzo Mall (Spinneys)", "description_uk": "Година водних гірок, а потім 6-хвилинна поїздка в кондиціонований Senzo Mall за свіжим манго, каркаде, фініками й подарунками в Spinneys за чесними фіксованими цінами без торгу.", "venue_id": "senzo-mall-kidzo", "location_name": "Senzo Mall (Spinneys Supermarket)", "is_off_resort": true, "drive_minutes": 6, "maps_url": "https://www.google.com/maps/search/?api=1&query=27.095150,33.822140", "category": "food_promenade", "cost_card_pln": 60, "cost_cash_pln": 60, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Дозвольте Віктору обрати невеликий сувенір на згадку про Єгипет (наприклад, м'яку акулу або міні-піраміду).", "safety_tip_uk": "У Spinneys приймають банківські картки; пам'ятайте про ліміт ваги багажу, купуючи манго й солодощі."}, {"activity_id": "d7-a2", "start_time": "13:15", "end_time": "16:45", "title_uk": "Обід, сієста та пакування валіз у прохолоді номера", "description_uk": "Спокійний обід, денний сон і неквапливе пакування багажу без жодної метушні.", "venue_id": "", "location_name": "Pickalbatros Palace Resort", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Попросіть дитину скласти свій маленький рюкзачок у літак (розмальовка, навушники, іграшка).", "safety_tip_uk": "Рідини понад 100 мл та косметику після засмаги пакуйте виключно в зареєстрований багаж."}, {"activity_id": "d7-a3", "start_time": "17:30", "end_time": "21:15", "title_uk": "Прощальне купання на заході сонця, вечеря та міні-диско", "description_uk": "Тепле море на golden hour (18:48), святкова вечеря All Inclusive та заключний вечір біля сцени.", "venue_id": "", "location_name": "Pickalbatros Palace Resort", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Вкладіться спати вчасно, щоб день вильоту пройшов бадьоро.", "safety_tip_uk": "Перевірте онлайн-реєстрацію на зворотний рейс і документи в сейфі."}]}], "local_events_block": [{"time_slot": "10:00–12:30 / 15:00–16:30", "title_uk": "Денні зміни Alba Kids Club у Pickalbatros Palace", "source_kind": "confirmed", "note_uk": "Можливість для Віктора попрощатися з аніматорами й новими друзями."}, {"time_slot": "10:00–12:00 / 13:00–17:00", "title_uk": "Сеанси аквапарку сусіднього Beach Albatros (22 гірки)", "source_kind": "confirmed", "note_uk": "Останній повний день для водних гірок."}, {"time_slot": "20:00 / 21:00", "title_uk": "Фінальне міні-диско та вечірнє шоу в амфітеатрі", "source_kind": "forecast", "note_uk": "Чудова точка завершення тижневої відпустки."}]}, {"day_index": 8, "date_iso": "2027-07-08", "weekday_uk": "Чт", "weekday_en": "Thu", "title_uk": "Фінальне купання, чек-аут о 12:00 та спокійний виліт додому", "key_badge_uk": "День вильоту · Чек-аут 12:00", "weather": {"date_iso": "2027-07-08", "weekday_uk": "Чт", "t_max_c": 37.3, "t_min_c": 29.2, "wind_kmh": 28.1, "gusts_kmh": 46.4, "rain_mm": 0.0, "uv_index": 7.0, "sea_temp_c": 27.7, "wave_height_m": null, "sunrise_time": "05:56", "sunset_time": "19:43", "golden_hour": "18:48", "condition_uk": "Вітряно", "favorability": "moderate", "is_climatology_estimate": true, "key_metric_label_uk": "Макс. температура (°C)", "key_metric_value": 37.3, "key_metric_unit": "°C", "key_metric_threshold": 34.0, "key_metric_direction": "below_is_good"}, "variants": [{"variant_id": "main", "label_uk": "Варіант 1: Основний", "summary_uk": "Жодних далеких виїздів у день вильоту: ранкове море до піку спеки 37.3°C, чек-аут о 12:00, прощальний обід і приватний трансфер в аеропорт.", "activities": [{"activity_id": "d8-m1", "start_time": "08:30", "end_time": "11:15", "title_uk": "Сніданок, фінальне купання в спокійному морі та збори", "description_uk": "Найспокійніший вітер тижня (28.1 км/год) ідеально підходить для останньої години в теплому Червоному морі до 10:30, після чого душ і фінальне закриття валіз у номері.", "venue_id": "", "location_name": "Pickalbatros Palace Resort — Пляж і номер", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Візьміть окремий герметичний пакет для вологих плавок і рашгарда після ранкового купання.", "safety_tip_uk": "Обов'язково перевірте сейф (паспорти, готівка, картки), зарядні пристрої в розетках та здайте пляжні картки."}, {"activity_id": "d8-m2", "start_time": "11:30", "end_time": "13:45", "title_uk": "Чек-аут о 12:00, камера схову багажу та прощальний обід", "description_uk": "Спокійна здача номера до 12:00, розміщення валіз у кімнаті багажу на ресепшн та повноцінний прощальний обід All Inclusive у прохолодному ресторані (у 37.3°C залишаємося в приміщенні).", "venue_id": "", "location_name": "Pickalbatros Palace Resort — Ресепшн і ресторан", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "У прохолодному лобі зручно випити сік, з'їсти десерт і спокійно дочекатися авто.", "safety_tip_uk": "Уточніть на ресепшн, чи зберігаються браслети All Inclusive до моменту виїзду з готелю."}, {"activity_id": "d8-m3", "start_time": "14:00", "end_time": "16:30", "title_uk": "Приватний трансфер до аеропорту Хургади (HRG) та виліт додому", "description_uk": "Короткий комфортний переїзд до аеропорту (~15–20 хв), проходження багаторівневого контролю безпеки Хургади без поспіху та посадка на рейс.", "venue_id": "", "location_name": "Hurghada International Airport (HRG)", "is_off_resort": false, "drive_minutes": 15, "maps_url": "", "category": "transfer", "cost_card_pln": 0, "cost_cash_pln": 40, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "forecast", "child_tip_uk": "Візьміть Віктору в літак легку кофту (у салоні буває прохолодно) та льодяники на зліт і посадку.", "safety_tip_uk": "В аеропорту Хургади діє посилений двоетапний контроль безпеки — приїжджайте мінімум за 3 години до вильоту; у ручній поклажі не залишайте мушлі чи корали (вивезення заборонене законом Єгипту!)."}]}, {"variant_id": "alt", "label_uk": "Варіант 2: Легкий / Альтернативний", "summary_uk": "Максимально безстресовий ранок вильоту без пляжу й мокрих речей: лише сніданок, дитячий басейн або лобі та трансфер.", "activities": [{"activity_id": "d8-a1", "start_time": "09:00", "end_time": "11:45", "title_uk": "Пізній сніданок, 45 хв у дитячому басейні або тихі збори в номері", "description_uk": "Виспатися до останнього, неспішно поснідати, за бажанням ще трохи поплескатися в дитячому басейні без піску і спокійно зібрати речі до 12:00.", "venue_id": "", "location_name": "Pickalbatros Palace Resort", "is_off_resort": false, "drive_minutes": 0, "maps_url": "", "category": "resort_relax", "cost_card_pln": 0, "cost_cash_pln": 0, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "confirmed", "child_tip_uk": "Якщо виліт ранній, просто замовте сніданок-бокс напередодні ввечері.", "safety_tip_uk": "Переконайтеся, що всі документи, посадкові талони й заряджені гаджети лежать у ручній поклажі."}, {"activity_id": "d8-a2", "start_time": "12:00", "end_time": "15:00", "title_uk": "Чек-аут, кондиціонований лаунж, легкий обід і трансфер в аеропорт", "description_uk": "Перечікування спеки 37.3°C у прохолодному лобі-барі після чек-ауту, легкий обід та організований приватний трансфер до HRG.", "venue_id": "", "location_name": "Pickalbatros Palace Resort → HRG Airport", "is_off_resort": false, "drive_minutes": 15, "maps_url": "", "category": "transfer", "cost_card_pln": 0, "cost_cash_pln": 40, "scenario_ids": ["full", "relaxed"], "schedule_confidence": "forecast", "child_tip_uk": "Пройдіть із дитиною до туалету перед посадкою в трансфер та ще раз перед контролем безпеки в аеропорту.", "safety_tip_uk": "Закладіть запас часу 3 год до вильоту на проходження паспортного й додаткового контролю біля гейта."}]}], "local_events_block": [{"time_slot": "10:00–12:00", "title_uk": "Ранковий сеанс аквапарку Beach Albatros та Alba Kids Club (10:00–12:30)", "source_kind": "confirmed", "note_uk": "Доступно, якщо у вас пізній вечірній виліт і ви оформили пізній чек-аут."}, {"time_slot": "12:00", "title_uk": "Стандартний час виселення (check-out) у Pickalbatros Palace", "source_kind": "forecast", "note_uk": "За вечірнього рейсу уточніть на ресепшн можливість платного late check-out або гостьової кімнати для душу."}]}], "public_holidays": [{"date_iso": "2027-07-01", "name_uk": "День Революції 30 червня (перенесений офіційний вихідний у четвер — June 30 Revolution Day Off)", "impact_uk": "Уряд Єгипту стабільно переносить свята середини тижня на четвер, формуючи 3-денний банківський вікенд разом із п'ятницею (02.07) та суботою (03.07). Міські відділення банків і держустанови зачинені з 01.07 по 03.07 і відновлюють роботу в неділю 04.07. Водночас аеропортові банківські кіоски в HRG, банкомати, готель Pickalbatros Palace, акваріум, музеї та ТРЦ Senzo Mall працюють у звичному режимі, але 01–03.07 очікується більший наплив місцевих сімей на набережній та у ТРЦ. Релігійних свят на 01–08.07.2027 немає (Ісламський Новий рік 1449 припадає на 06.06.2027, Ашура — на 15.06.2027, а День Революції — на 23.07.2027)."}, {"date_iso": "2027-07-01", "name_uk": "June 30 Revolution", "impact_uk": "Банки та державні установи можуть бути зачинені; перевірте години роботи локацій."}], "payment_hygiene": {"cash_vs_card_ratio_uk": "Оптимальний баланс для Хургади: 65–70% оплат карткою (онлайн-передоплата приватних екскурсій, вхідних квитків, ресторани на Hurghada Marina, ТРЦ Senzo Mall, Little Buddha) та 30–35% готівкою (EGP на поїздки inDrive/Uber, чайові «бакшиш», дрібні покупки, плюс точна готівка USD на візи по прильоту). Оскільки з четверга 01.07 (святковий вихідний) по суботу 03.07 міські відділення банків зачинені, першу партію готівки EGP (2500–3500 EGP ≈ 190–270 PLN) варто зняти одразу в банкоматі аеропорту HRG або у банкоматах Senzo Mall. Орієнтовний курс: 1 PLN ≈ 12.97 EGP.", "recommended_atms_uk": "Користуйтеся виключно банкоматами великих банків Єгипту, які зазвичай не стягують власну комісію (0 EGP) із закордонних карток Visa/Mastercard: Banque Misr (є банкомат у Senzo Mall та на Airport Rd), National Bank of Egypt (NBE), CIB (Commercial International Bank — широка мережа вздовж Villages Rd та в Senzo Mall), QNB Alahli та HSBC Egypt. Категорично уникайте незалежних/безіменних банкоматів у сувенірних крамницях (комісія до 200 EGP та ризик скімінгу). Типовий ліміт разового зняття — 3000–5000 EGP; перед поїздкою переконайтеся, що на картці (Revolut / Wise / ZEN) встановлено 4-значний PIN-код.", "decline_dcc_instruction_uk": "ОБОВ'ЯЗКОВЕ ПРАВИЛО Decline DCC (Dynamic Currency Conversion): у будь-якому банкоматі чи POS-терміналі Єгипту при питанні «Списати у PLN/EUR/USD чи в локальній валюті EGP?» («With conversion» vs «Without conversion») ЗАВЖДИ обирайте «Without Conversion» / «Decline Conversion» / «Charge in EGP». Погодження на конвертацію терміналом миттєво додає приховану націнку 5–12% поверх міжбанківського курсу.", "cash_only_spots_uk": ["Віза по прильоту в аеропорту Хургади (HRG): оплата лише готівкою USD/EUR у банківських віконцях перед паспортним контролем ($30–33 за кожен паспорт, включно з дитиною — перевірити актуальний тариф 2027 перед вильотом).", "Поїздки через inDrive (а також більшість локальних поїздок Uber у Хургаді, де водії наполягають на готівці EGP).", "Чайові («бакшиш») водіям приватних трансферів, персоналу готелю, команді катера на Orange Bay, водію джипа в пустелі та гіду в Луксорі (дрібні купюри 20, 50, 100 EGP або $1–5).", "Дитячий паровозик, вуличне морозиво, свіжі соки на Hurghada Marina та платні туалети біля храмів у Луксорі (10–20 EGP).", "Вхідний збір на острів Orange Bay (якщо не включено у вартість фрахту катера), арафатки/напої під час сафарі та дрібні сувеніри."], "online_prebook_savings_uk": ["Hurghada Grand Aquarium: пряма онлайн-купівля на офіційному сайті дає тариф $32 для дорослого замість $35 на касі (економія $3 та прохід без черги).", "Neverland Night Show: 100% безкоштовно (економія ~$200 за двох із вечерею й трансфером) при бронюванні через Guest Relations готелю Pickalbatros Palace у рамках All Inclusive.", "Приватний катер на Orange Bay, приватне сафарі 4×4, Royal Sea Scope, Mini Egypt Park та приватний тур у Луксор: пряме онлайн-бронювання у перевірених локальних операторів дешевше на 25–45% за ціни готельних гідів туроператорів і виключає шопінг-пастки.", "Офіційна e-Visa на урядовому порталі visa2egypt.gov.eg (за 7+ днів до вильоту) дозволяє оминути чергу до банківських вікон у HRG та уникнути переплат у посередників (уникайте комерційних сайтів-клонів без домену .gov.eg)."], "child_free_thresholds_uk": ["Hurghada Grand Aquarium: діти до 4 років безкоштовно; для Віктора (6 років, категорія 4–9 років) діє знижка 50% ($17.50 замість $35).", "Neverland Night Show: безкоштовно для дитини й дорослого (1 візит за перебування за програмою All Inclusive у Pickalbatros Palace).", "Orange Bay (приватний катер): оплата за весь човен (дитина окремо не доплачує); якщо вхід на острів оплачується окремо — для 6 років знижка 50% (€5 замість €10).", "Royal Sea Scope Semi-Submarine: безкоштовно до 5 років; у 6 років (категорія 6–11 років) діє дитячий тариф 50% (€8–10 замість €15–20).", "Hurghada Museum: безкоштовно ДО 6 років; у 6 років діє пільговий дитячий/учнівський тариф 150 EGP (~12 PLN) замість 300–350 EGP (обов'язково мати фото/копію паспорта).", "Senzo Mall & Kidzo Indoor Park: вхід безкоштовний для всіх, оплата лише за фактичні ігри на картці Kidzo.", "Mini Egypt Park: безкоштовно до 4 років; у 6 років (категорія 5–11 років) діє знижка ~50% від дорослого квитка.", "Hurghada Marina Boulevard: вхід на набережну повністю безкоштовний.", "Приватне сафарі 4×4 у пустелі: оплата за приватний джип, окремий квиток за дитину не потрібен.", "Луксор (приватна поїздка): на державні пам'ятки діти до 6 років безкоштовно, а в 6 років діє знижка 50% (мати копію паспорта); приватне авто з гідом оплачується як пакет 1+1.", "Little Buddha Hurghada: суворо 21+ (вечірній вихід лише для тата, дитина не допускається)."]}, "transport_safety": {"verified_apps": ["Uber", "inDrive", "Careem (поїздки обслуговуються на платформі Uber)"], "official_pickup_rules_uk": "У Хургаді автомобілі Uber та inDrive зазвичай не пропускають на територію готелю до самого лобі: потрібно вийти за головні ворота Pickalbatros Palace (100–150 м на дорогу Villages Rd, подалі від стоянки готельних таксистів) і ставити точку посадки там. В аеропорту HRG посадка в авто з додатків дозволена лише біля в'їзного шлагбауму/паркінгу (Hurghada Airport Toll Gate), а не під виходом із терміналу, тому приліт 01.07 і виліт 08.07 найкраще закрити заздалегідь заброньованим приватним трансфером із табличкою. У закриту курортну зону Макаді-Бей (Mini Egypt Park) сторонні таксі з додатків можуть не пустити через КПП, тому краще їхати із включеним трансфером від парку або приватним водієм туди-назад.", "private_transfer_policy_uk": "Сувора політика private_first_no_shopping_traps: жодних групових екскурсійних автобусів (які збирають туристів по 10 готелях по 1.5–2 години на липневій спеці) та категорична відмова від будь-яких «бонусних» зупинок на фабриках олій, папірусу, алебастру чи текстилю. Усі дальні маршрути (HRG, Orange Bay, сафарі 4×4, Луксор, Mini Egypt Park) — виключно індивідуальний транспорт від воріт готелю; міські короткі поїздки — лише Uber або inDrive.", "scam_warnings_uk": ["«Uber у Хургаді не працює / заборонений»: таксі-мафія біля воріт готелів регулярно обманює туристів — просто відійдіть на 100 м від готельної стоянки таксі та викличте авто в додатку.", "«Скасуй поїздку в Uber і заплати готівкою»: поширена схема в Хургаді — водій пише в чаті про відмову від картки, просить скасувати замовлення й називає ціну в 3–5 разів вищу. Не скасовуйте поїздку на вимогу водія й не сідайте без погодженого тарифу; для оплати готівкою надійніше використовувати inDrive, де ціна в EGP фіксується до подачі авто.", "«Візова пастка туроператорів» у залі прильоту HRG: представники туроператорів перехоплюють прилітаючих і продають візи з націнкою $3–10 на особу. Ігноруйте стійки туроператорів і купуйте марки виключно в офіційних банківських віконцях (Banque Misr / NBE / CIB) перед паспортним контролем.", "«Безкоштовний міський трансфер» від пляжних зазивал або гідів: завжди веде до 1–2 годин примусового шопінгу у партнерських магазинах із завищеними цінами.", "Трюк із заміною купюр або «відсутністю решти» у вуличних таксі: завжди розраховуйтеся дрібними купюрами (20, 50, 100 EGP) і чітко називайте номінал при передачі."]}, "deadlines": [{"deadline_id": "dl-01-evisa-passports", "deadline_iso": "2027-06-20T12:00", "deadline_display": "20.06, 12:00", "title_uk": "Паспорти та оформлення офіційної e-Visa (або підготовка USD готівкою на візи HRG)", "action_uk": "Перевірити, щоб обидва паспорти діяли щонайменше 6 місяців від 01.07.2027 та мали чисті сторінки. Подати заявку на офіційному порталі visa2egypt.gov.eg (за 7+ днів до вильоту) або підготувати рівну суму чистими купюрами USD для купівлі марок у банківському вікні HRG.", "payment_method": "card_online", "amount_pln": 260, "amount_local_note": "~$60–66 USD за 2 візи (перевірити офіційний тариф 2027 на visa2egypt.gov.eg перед оплатою)", "venue_id": "", "scenario_ids": ["full", "relaxed"], "is_mandatory": true}, {"deadline_id": "dl-02-airport-transfers", "deadline_iso": "2027-06-25T18:00", "deadline_display": "25.06, 18:00", "title_uk": "Приватний трансфер аеропорт HRG ↔ Pickalbatros Palace (01.07 та 08.07)", "action_uk": "Забронювати індивідуальний кондиціонований седан із зустріччю з табличкою на приліт 01.07 (10:30) та зворотний рейс 08.07 (14:00), вказавши номер рейсу й запит на дитячий бустер для Віктора (6 років, 120 см).", "payment_method": "card_online", "amount_pln": 85, "amount_local_note": "~€20 туди-назад (~1040 EGP) онлайн + по 40 PLN (~520 EGP) чайові готівкою на місці", "venue_id": "", "scenario_ids": ["full", "relaxed"], "is_mandatory": true}, {"deadline_id": "dl-03-neverland-show", "deadline_iso": "2027-07-01T16:00", "deadline_display": "01.07, 16:00", "title_uk": "Бронювання безкоштовного Neverland Night Show на 03.07 (Guest Relations Pickalbatros Palace)", "action_uk": "У день заселення підійти до стійки Guest Relations і зафіксувати безкоштовний візит за програмою All Inclusive на вечір 03.07 (включає вечерю, шоу та трансфер готелю; слоти розбирають за 24–48 год).", "payment_method": "cash_onsite", "amount_pln": 40, "amount_local_note": "Вхід/вечеря/трансфер 0 EGP (All Inclusive); 40 PLN (~520 EGP) готівкою на чайові/напої/фото", "venue_id": "neverland-night-show", "scenario_ids": ["full", "relaxed"], "is_mandatory": true}, {"deadline_id": "dl-04-orange-bay-boat", "deadline_iso": "2027-07-01T18:00", "deadline_display": "01.07, 18:00", "title_uk": "Приватний швидкісний катер на острів Orange Bay (на 03.07 о 08:15, сценарій Full)", "action_uk": "Підтвердити онлайн приватний катер (мінімум за 24 год до виходу), вказати номер кімнати в Pickalbatros Palace для прямого ранкового трансферу, розміри рятувального жилета/маски для Віктора й умову без шопінг-зупинок.", "payment_method": "card_online", "amount_pln": 780, "amount_local_note": "~€174–190 за приватний човен онлайн + 120 PLN (~1555 EGP) готівкою на вхідний збір острова/чайові", "venue_id": "orange-bay-private-speedboat", "scenario_ids": ["full"], "is_mandatory": true}, {"deadline_id": "dl-05-seascope-relaxed", "deadline_iso": "2027-07-02T18:00", "deadline_display": "02.07, 18:00", "title_uk": "Royal Sea Scope Semi-Submarine на 03.07 о 08:40 (сценарій Relaxed)", "action_uk": "Забронювати ранковий рейс напівсубмарини щонайменше за 12 год із прямим індивідуальним трансфером від готелю та дитячим тарифом 50% для Віктора (6 років).", "payment_method": "card_online", "amount_pln": 210, "amount_local_note": "~€23–30 за 1 дорослого + 1 дитину (6 років — 50%) + 90 PLN (~1170 EGP) готівкою на місці", "venue_id": "royal-sea-scope-semi-submarine", "scenario_ids": ["relaxed"], "is_mandatory": true}, {"deadline_id": "dl-06-luxor-private", "deadline_iso": "2027-07-02T20:00", "deadline_display": "02.07, 20:00", "title_uk": "Приватна поїздка на авто в Луксор на 05.07 о 05:00 (мін. за 48 год, сценарій Full)", "action_uk": "Забронювати приватне авто з кондиціонером та єгиптологом на 05.07 і надіслати оператору фото обох паспортів щонайменше за 48 год для оформлення обов'язкового дозволу туристичної поліції на дорогу Хургада–Луксор; письмово зафіксувати заборону фабрик алебастру/папірусу.", "payment_method": "card_online", "amount_pln": 1150, "amount_local_note": "~€240–300 за приватний пакет (1+1) онлайн + 160 PLN (~2075 EGP) готівкою на обід/чайові/квитки зі знижкою 50% для 6 років", "venue_id": "luxor-private-day-trip", "scenario_ids": ["full"], "is_mandatory": true}, {"deadline_id": "dl-07-desert-safari", "deadline_iso": "2027-07-03T14:00", "deadline_display": "03.07, 14:00", "title_uk": "Приватне сафарі 4×4 у пустелі + телескопи на 04.07 о 15:00 (сценарій Full)", "action_uk": "Підтвердити приватний джип 4×4 щонайменше за 24 год (виїзд о 15:00 після піку спеки, вечеря та спостереження зірок у телескоп; без групового конвою та заїздів у крамниці).", "payment_method": "card_online", "amount_pln": 880, "amount_local_note": "~€200–220 за весь приватний джип + 90 PLN (~1170 EGP) готівкою на арафатки/напої/чайові", "venue_id": "desert-jeep-stargazing-safari", "scenario_ids": ["full"], "is_mandatory": true}, {"deadline_id": "dl-08-miniegypt-relaxed", "deadline_iso": "2027-07-03T20:00", "deadline_display": "03.07, 20:00", "title_uk": "Mini Egypt Park у Макаді-Бей на 04.07 о 16:30 (сценарій Relaxed)", "action_uk": "Замовити квитки з включеним приватним трансфером від готелю щонайменше за 12 год (в'їзд у Макаді-Бей через КПП, тому краще їхати офіційним авто парку) із дитячим тарифом 50% для Віктора.", "payment_method": "card_online", "amount_pln": 250, "amount_local_note": "~$42–58 за дорослого + дитину (6 років — 50%) із трансфером + 120 PLN (~1555 EGP) готівкою", "venue_id": "mini-egypt-park", "scenario_ids": ["relaxed"], "is_mandatory": true}, {"deadline_id": "dl-09-luxor-lunchbox", "deadline_iso": "2027-07-04T20:00", "deadline_display": "04.07, 20:00", "title_uk": "Замовлення Breakfast Box і дзвінка-будильника на ресепшені перед Луксором (сценарій Full)", "action_uk": "До 20:00 на ресепшені Pickalbatros Palace замовити 2 сніданкові ланч-бокси (Breakfast Box) на винос о 04:45 05.07 та wake-up call на 04:30.", "payment_method": "cash_onsite", "amount_pln": 0, "amount_local_note": "0 EGP (включено у тариф All Inclusive готелю Pickalbatros Palace — перевірити на ресепшені безкоштовну опцію ланч-боксів для ранніх виїздів).", "venue_id": "luxor-private-day-trip", "scenario_ids": ["full"], "is_mandatory": true}, {"deadline_id": "dl-10-little-buddha", "deadline_iso": "2027-07-05T20:00", "deadline_display": "05.07, 20:00", "title_uk": "Бронь столика в Little Buddha Hurghada (21+) та вечірній догляд за дитиною на 06.07 (сценарій Full)", "action_uk": "Забронювати столик на вівторковий DJ-сет 06.07 о 21:30 щонайменше за 12–24 год та заздалегідь узгодити через ресепшен готелю ліцензовану послугу вечірньої няні для Віктора.", "payment_method": "card_terminal", "amount_pln": 260, "amount_local_note": "Депозит/рахунок ~1000–3370 EGP карткою (Decline DCC — платити в EGP!) + 110 PLN (~1430 EGP) готівкою на таксі/чайові", "venue_id": "little-buddha-hurghada", "scenario_ids": ["full"], "is_mandatory": false}, {"deadline_id": "dl-11-seascope-full", "deadline_iso": "2027-07-06T18:00", "deadline_display": "06.07, 18:00", "title_uk": "Royal Sea Scope Semi-Submarine на 07.07 о 10:30 (рейс 11:00–13:00, сценарій Full)", "action_uk": "Забронювати рейс 11:00–13:00 щонайменше за 12 год із прямим трансфером від готелю та дитячим тарифом 50% для Віктора (6 років).", "payment_method": "card_online", "amount_pln": 210, "amount_local_note": "~€23–30 за двох + 90 PLN (~1170 EGP) готівкою на місці", "venue_id": "royal-sea-scope-semi-submarine", "scenario_ids": ["full"], "is_mandatory": true}, {"deadline_id": "dl-12-miniegypt-full", "deadline_iso": "2027-07-06T20:00", "deadline_display": "06.07, 20:00", "title_uk": "Mini Egypt Park у Макаді-Бей на 07.07 о 16:15 (golden hour, сценарій Full)", "action_uk": "Забронювати квитки з приватним трансфером від готелю щонайменше за 12 год для комфортного в'їзду через КПП Макаді-Бей на передвечірнє світло.", "payment_method": "card_online", "amount_pln": 250, "amount_local_note": "~$42–58 за двох із трансфером + 120 PLN (~1555 EGP) готівкою", "venue_id": "mini-egypt-park", "scenario_ids": ["full"], "is_mandatory": true}, {"deadline_id": "dl-13-return-transfer", "deadline_iso": "2027-07-07T18:00", "deadline_display": "07.07, 18:00", "title_uk": "Підтвердження зворотного трансферу в аеропорт HRG та камери схову на 08.07", "action_uk": "Написати водію/оператору для фінального підтвердження подачі авто 08.07 о 14:00 до головного входу Pickalbatros Palace, перевірити статус вильоту й уточнити на ресепшені правила користування камерою схову після чек-ауту о 12:00.", "payment_method": "cash_onsite", "amount_pln": 40, "amount_local_note": "~520 EGP готівкою на чайові водію й носію (сам трансфер передплачено заздалегідь).", "venue_id": "", "scenario_ids": ["full", "relaxed"], "is_mandatory": true}], "walk_in_activities": [{"name": "Hurghada Grand Aquarium", "why_no_prebook_uk": "Категорично не варто купувати як «екскурсію» у туроператора (переплата $15–25/ос. за груповий автобус). Квитки вільно продаються на касі в день візиту або на офіційному сайті перед виїздом ($32 онлайн замість $35 на касі).", "estimated_cost_uk": "~200 PLN карткою ($32–35 дорослий + $17.50 дитина 6 років) + ~60 PLN готівкою на таксі/напої.", "how_to_go_uk": "Вийти за головні ворота Pickalbatros Palace на Villages Rd і викликати Uber або inDrive (їхати ~5–8 хв, ~50–80 EGP в один бік).", "venue_id": "hurghada-grand-aquarium"}, {"name": "Hurghada Museum (Музей старожитностей Хургади)", "why_no_prebook_uk": "Державний музей із вільним входом без черг; гіди продають його з націнкою у пакеті з оглядовою шопінг-екскурсією по місту. Достатньо приїхати самостійно у прохолодні вечірні години.", "estimated_cost_uk": "~45 PLN карткою (300–350 EGP дорослий + 150 EGP дитячий для 6 років при наявності фото паспорта) + ~65 PLN готівкою на таксі/воду.", "how_to_go_uk": "Uber або inDrive від воріт готелю (~10 хв по Villages Rd, ~60–90 EGP в один бік).", "venue_id": "hurghada-museum"}, {"name": "Senzo Mall & Kidzo Indoor Park", "why_no_prebook_uk": "Звичайний сучасний кондиціонований ТРЦ із критим парком атракціонів і супермаркетом Spinneys (а також банкоматами CIB та Banque Misr). Жодні бронювання чи посередники не потрібні — картка Kidzo купується і поповнюється за 2 хвилини на місці.", "estimated_cost_uk": "Вхід 0 EGP; ~60 PLN карткою (картка Kidzo/кафе) + ~110 PLN готівкою (таксі, снеки, сувеніри за фіксованими цінами).", "how_to_go_uk": "Uber або inDrive від воріт Pickalbatros Palace (~7–10 хв на південь, ~60–90 EGP в один бік).", "venue_id": "senzo-mall-kidzo"}, {"name": "Hurghada Marina Boulevard (Нова набережна яхт-порту)", "why_no_prebook_uk": "Відкритий безкоштовний променад біля яхт-порту з ресторанами й морозивом — їхати через гідів безглуздо. Оптимально приїжджати самостійно під захід сонця (golden hour ~18:48).", "estimated_cost_uk": "Вхід 0 EGP; ~180 PLN карткою (вечеря в ресторані, Decline DCC!) + ~100 PLN готівкою (таксі туди-назад, морозиво, дитячий паровозик).", "how_to_go_uk": "Uber або inDrive від воріт готелю до Marina Gate (~20–25 хв, ~100–150 EGP в один бік).", "venue_id": "hurghada-marina-boulevard"}], "checklist": [{"item_id": "chk-01-insurance", "phase": "before_trip", "text_uk": "Оформити сімейну медичну страховку з нульовою франшизою, покриттям активного відпочинку на воді (снорклінг, аквапарк, катер) та сонячних/кишкових інфекцій у Єгипті; зберегти PDF-поліс і номер асистансу офлайн.", "venue_id": "", "scenario_ids": ["full", "relaxed"], "priority": "high"}, {"item_id": "chk-02-taxi-apps", "phase": "before_trip", "text_uk": "Встановити та активувати застосунки Uber і inDrive ще вдома (прив'язати телефон і мультивалютну картку Revolut/Wise), завантажити офлайн-карти Хургади та Луксора в Google Maps.", "venue_id": "", "scenario_ids": ["full", "relaxed"], "priority": "high"}, {"item_id": "chk-03-docs-usd", "phase": "before_trip", "text_uk": "Перевірити 6-місячний запас дії паспортів, зробити чіткі фото на телефон (для пільги 6 років у Hurghada Museum і поліцейського дозволу в Луксор) та підготувати точні нові купюри USD на візи ($30–33/ос.) або роздрукувати e-Visa.", "venue_id": "", "scenario_ids": ["full", "relaxed"], "priority": "high"}, {"item_id": "chk-04-cards-pin", "phase": "before_trip", "text_uk": "Перевірити 4-значний PIN-код на фізичних картках (деякі єгипетські банкомати не приймають 5–6-значні PIN), підняти ліміти інтернет-оплат і додати резервну картку іншої платіжної системи (Visa + Mastercard).", "venue_id": "", "scenario_ids": ["full", "relaxed"], "priority": "normal"}, {"item_id": "chk-05-victor-swim", "phase": "packing", "text_uk": "Зібрати купальний комплект для Віктора (6 років, 120 см): аквашузи (коралки) із товстою підошвою від коралів і розпеченої плитки, рашгард UPF 50+ із довгим рукавом, дитячу маску/окуляри для плавання та нарукавники або жилет.", "venue_id": "orange-bay-private-speedboat", "scenario_ids": ["full", "relaxed"], "priority": "high"}, {"item_id": "chk-06-sun-wind", "phase": "packing", "text_uk": "Спакувати посилений сонцезахист на липень (+36–40°C): 2 флакони водостійкого SPF 50+, спрей з пантенолом після засмаги, кепки з захистом шиї, поляризовані окуляри та легкі бафи/хустки від піску й вітру для сафарі 4×4.", "venue_id": "desert-jeep-stargazing-safari", "scenario_ids": ["full", "relaxed"], "priority": "high"}, {"item_id": "chk-07-medkit", "phase": "packing", "text_uk": "Скласти сімейну аптечку: дитячі електроліти (регідратація критично важлива в липневу спеку), сорбенти (Смекта), жарознижувальне, антигістамін, вушні краплі після аквапарку/моря, пластирі та антисептик.", "venue_id": "", "scenario_ids": ["full", "relaxed"], "priority": "high"}, {"item_id": "chk-08-clothes-dresscode", "phase": "packing", "text_uk": "Покласти легкі бавовняні кофтини з довгим рукавом для сильних кондиціонерів (музей, Senzo Mall, авто в Луксор), закриті дихаючі кросівки/сандалі для Луксора й пустелі, а також smart-casual одяг тату для вечора в Little Buddha.", "venue_id": "little-buddha-hurghada", "scenario_ids": ["full", "relaxed"], "priority": "normal"}, {"item_id": "chk-09-tech-bottles", "phase": "packing", "text_uk": "Взяти водонепроникний чохол для смартфона (для катера та 22 гірок аквапарку), павербанк 10 000–20 000 mAh для 14-годинного дня в Луксорі та дві легкі термопляшки по 0.5 л для холодної води.", "venue_id": "luxor-private-day-trip", "scenario_ids": ["full", "relaxed"], "priority": "normal"}, {"item_id": "chk-10-hrg-visa-bank", "phase": "arrival", "text_uk": "У залі прильоту HRG пройти повз столи туроператорів і купити візові марки виключно в офіційних банківських віконцях (Banque Misr / NBE / CIB) перед паспортним контролем (якщо не оформляли e-Visa).", "venue_id": "", "scenario_ids": ["full", "relaxed"], "priority": "high"}, {"item_id": "chk-11-sim-esim", "phase": "arrival", "text_uk": "Одразу в терміналі HRG купити локальну SIM-карту (Vodafone Egypt або Orange, 20–40 ГБ) або увімкнути заздалегідь куплену eSIM — стабільний 4G обов'язковий для виклику Uber/inDrive та зв'язку з приватними водіями.", "venue_id": "", "scenario_ids": ["full", "relaxed"], "priority": "high"}, {"item_id": "chk-12-first-atm-egp", "phase": "arrival", "text_uk": "Зняти перші 2500–3500 EGP у банкоматі Banque Misr, NBE або CIB в аеропорту (обравши «Without Conversion / EGP»!), враховуючи вихідний 01.07–03.07 у банках, і розміняти частину на дрібні 20/50/100 EGP.", "venue_id": "", "scenario_ids": ["full", "relaxed"], "priority": "high"}, {"item_id": "chk-13-hotel-day1-setup", "phase": "onsite", "text_uk": "У день прильоту до 16:00 записатися на Guest Relations на безкоштовний Neverland Night Show (03.07) та познайомити Віктора з Alba Kids Club (уточнити вечірній графік і послугу няні на 06.07).", "venue_id": "neverland-night-show", "scenario_ids": ["full", "relaxed"], "priority": "high"}, {"item_id": "chk-14-water-siesta", "phase": "onsite", "text_uk": "Дотримуватися режиму липня: пити й чистити зуби лише бутильованою водою, давати Віктору 1.5–2 л води/електролітів на день і суворо витримувати прохолодну сієсту в номері з 12:30 до 15:30.", "venue_id": "", "scenario_ids": ["full", "relaxed"], "priority": "high"}, {"item_id": "chk-15-dcc-taxi-habit", "phase": "onsite", "text_uk": "При кожній оплаті карткою перевіряти екран терміналу й відмовлятися від DCC (завжди EGP); для посадки в Uber/inDrive виходити за головний шлагбаум готелю й звіряти номер машини з додатком.", "venue_id": "", "scenario_ids": ["full", "relaxed"], "priority": "normal"}, {"item_id": "chk-16-luxor-prep", "phase": "onsite", "text_uk": "Напередодні Луксора (04.07 до 20:00) замовити Breakfast Box на ресепшені, підготувати фото/оригінали паспортів для КПП і знижки дитині 6 років, заморозити 2 пляшки води та взяти дрібні 10–20 EGP на туалети біля храмів.", "venue_id": "luxor-private-day-trip", "scenario_ids": ["full"], "priority": "high"}], "refinement_log": [], "source_urls": ["https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFymLt5ykQWgjWyHZjG-8r8kLaHaajWGoiXbzIAd06DEROF67LkzvcaY_gB2-YoqHAE9r31BFqRS3tGizyMLPA5oLktSaZb9bC_77pYLvi5m26jm1EptPkUSTTdnGUYNUE=", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHlkuh_TshfA39NPaRG1CRE7-_wXQZ311h6B7Zka2YGpDKtnygf6Q-pjXyLvHhDP4zoDyZSILBRJw_wsBhX_CuWtQeE-AEaXaOOIFvK4offCr6YLIg45pw4csOgckWUow7VAGzi8o_hoqkdIU9FVfZ41DiV7Y-7Cw8AL6dcDgZDPjmSlYX_saQ-C8VMxK9hDzj5eA==", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGUj5_dkbnE6GHr2NoMjs4wNd0HAs1WP9d8qnp-AYBFdPRn17hW96pCuoNIkwP8HD8lfUE36l_03wTEX44T_7ffb_0HbadWcTPB8N85FmLDnAVF7_8Iv7TXNLz3T5x5lvOod6RxIcl823O5xB19hI9NerZKezYCQqU57ZEAde03vOZp", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGoFiuBFAdxhTxpFOXlvYGd-jrEHy7mjqmFBhgoapnD2vfblsTJR-dklO7zOfkUi9RQqaHeCrKCkAPYAfXn03Cqqe73yXS6cWpShnz5jA1-xQcspQ==", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEcLXhuaFv3NxfwWgTNHoMNLHXlaUXAcXhp_mkBMD-S77yZhMaX1XjQMGL417BIxOYm1dhr5wbhFTXOLaBwgesQgtI5Mzci4661mAG0fhopdV9hxyHZ57D5N0iVuKE9uaEPJiwbXcgkWGCVVyMBuMCX", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEEZwDJCUyNKtPuxJoOvhv3tnFZ_QyOkjcwQqWxS9oznZ9Y_MbyLYO7zFkRzJ1hiAfsJUjYgEpskoOJmw_MSHnBQhNFoZmdDbSemVoeGbbbkyHQplY3ro16lyiEgRR4GGOYbA==", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHyN0G1FdKI2D4l9OnK3M0XofrebIIW2XN_40Tpoe92vXDeot584snvWklvLiKe2frfehFjiUDSNivHSZbxow37AKwPdeYDUGielPZUDIsYZRO8DR1eTg4HQLFX7EoCU6thKv3oyMkWlTMT65nkpGY=", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGPlnPDxO_wBiklRNGBcXGxQ9-BW8A4tD-m71c2xbl75CLRAjVYR6XOKTLMmnVQK3MplaFD-ngRFu83ywJxtw7QYeouyqet7UbdDkoq0jm3g8Sfbno=", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF81SGLmwGkrRcd42fkviaxBFgD92aJDqp-T24oZEEEDKvWyPvyttGr2-fuWxxSqi6BV6R1yCOFCidVSk8mfLQADkX3mS502zZVmD2IYFgjGwo2bNS9SIW3LdyxCUqW", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQExA2TbVAUAPxYR7g5_w-Nf3TH6JHVL1XhJB_VALmYFQ86JZ9iYKUbqiiH5ns-GQ7l4U63Jhuteuz6j0EkSSo3beUdk-HxNA1WjOSOpkvdd14vdtaLTpboZLVkb1SO6ncxw4TaHYCFw6JNiev_yIXh6-Y5Gcpg4WhM5i0GSVTEiUzqOc6MlRZSIzT3zyMlSZG0ZTIM8", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGQm_g17I0KJE6kPAONDYeh4l7ZNaPV5f68VQS9r3MIpW6SVg1pX6VsSufG96rW0f6nxU8prFEo7UfoqcIt2tziyV99jUqWUocxAHC_EQByPPlMTUZW67WdftslEeiemt1VnLfMQD1MJcxUwDn1hW9jAMFdlA61qolD2fv9BMaWIV5g2e6415JZeLJZ8-JJYY0=", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQH-g7bx6ITkZ5t7kBwDDkxw9zvd96ncoG7VZgM2K9zTOEwRc12ACUGmHhqFDI65TDB7RPj96mOhprrUSJo6KvWKJ669GvA9uk2eSB_kGUvP_aNlGRNj", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHkvKYQsdldy-IfHM0Sk_2ophSush3DyU8YYym0OIbY0delxO0jQoNa3kpyQAIxT1C1ZSPlxPvHpRVaRe91zqcPkRoZRpYnNLPCqjX-Y2-iouhQcQSxfGpRa0w0TK69zi7-JORCK85QKw==", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFLtca6cAWM3xzIPiH1LgX8_-Pgm37QawZVMB8PlniA0b7BXidaKMZ2ZRo46JiYwCMx_KLej6s6D02zFZMVxFeGXrMo-hk9NSFSS2F4H4IIlg7eutCxL4BjyKYyKG131qq_FlflDyoNHQ==", "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEObNMUiKpFylCLVhY4m3rvv41yr2-UnxYNU-myZlv9TvNqr6YaiRAfTd6Kr-t_EgpCNcV1qA_lFWlWEDZd4MRcGoHaKABG6pwqWXjGiMMY_-JN16C73wx-sGt09ZrDTJSyzJKDJrZ3GxhbSqyiwsxjFUuh66jFyZG_hg=="], "qa_report": {"passed": true, "passed_count": 10, "total_count": 10, "checks": [{"code": "nav_validation", "title_uk": "1. Валідація навігації", "passed": true, "detail_uk": "Усі виїзні та медичні точки мають верифіковані Google Maps URL і реалістичний час доїзду."}, {"code": "weather_alignment", "title_uk": "2. Узгодження з погодою", "passed": true, "detail_uk": "Погода, сезонний ритм і захід сонця узгоджені по всіх днях."}, {"code": "medical_age_compliance", "title_uk": "3. Медична та вікова відповідність", "passed": true, "detail_uk": "Аптека + клініка 24/7 верифіковані; вік 6 р. і зріст 120 см дотримано."}, {"code": "no_closed_days", "title_uk": "4. Відсутність простоїв", "passed": true, "detail_uk": "Жодної активності у вихідний день локації."}, {"code": "privacy_standard", "title_uk": "5. Стандарт приватності", "passed": true, "detail_uk": "Політика приватної логістики без нав'язаного шопінгу й фабрик дотримана."}, {"code": "financial_hygiene", "title_uk": "6. Фінансово-банківська гігієна", "passed": true, "detail_uk": "Враховано Decline DCC, баланс готівки/картки, банкомати, свята й офіційні застосунки таксі."}, {"code": "schedule_completeness", "title_uk": "7. Повнота розкладу", "passed": true, "detail_uk": "Усі 8 днів мають ≥2 варіанти («Основний» і «Легкий») та блок локальних подій."}, {"code": "html_technical_quality", "title_uk": "8. Технічна якість HTML", "passed": true, "detail_uk": "Автономний single-file HTML5, дозволені CDN, 375px без горизонтального скролу (OK (node --check))."}, {"code": "data_integrity", "title_uk": "9. Цілісність даних", "passed": true, "detail_uk": "Сценарії, графік бюджету, чекліст і дедлайни 100% синхронізовані без сирітських записів."}, {"code": "deadlines_completeness", "title_uk": "10. Повнота дедлайнів", "passed": true, "detail_uk": "Хронологічний документ дедлайнів (13 дій) + Walk-in + пам'ятка DCC сформовані."}], "repair_attempts": 1}, "category_labels_uk": {"excursion": "Екскурсії та виїзди", "beach_water": "Море, яхти та вода", "family_park": "Парки й розваги (Віктор)", "culture": "Культура та пам'ятки", "food_promenade": "Кафе та променади", "dad_evening": "Вечір тата / няня", "transfer": "Приватні трансфери / таксі", "resort_relax": "Готель і відпочинок"}, "payment_method_labels_uk": {"card_online": "Картка онлайн", "card_terminal": "Картка на місці (термінал, Decline DCC)", "cash_onsite": "Готівка на місці"}, "check_in_dmy": "01.07.2027", "check_out_dmy": "08.07.2027"};
+    const STORAGE_KEY = "hm_trip_plan_v1:" + (PLAN.plan_id || "default");
+
+    const TABS = [
+      { id: "day", label: "День", icon: "calendar-days" },
+      { id: "all", label: "Усі дні", icon: "layout-grid" },
+      { id: "analytics", label: "Аналітика", icon: "bar-chart-3" },
+      { id: "checklist", label: "Чекліст", icon: "check-square" }
+    ];
+
+    const PHASE_LABELS = {
+      before_trip: { title: "До вильоту", icon: "plane-takeoff", color: "indigo" },
+      packing: { title: "У валізу (1+1)", icon: "luggage", color: "amber" },
+      arrival: { title: "День прильоту", icon: "map-pin", color: "emerald" },
+      onsite: { title: "На місці під час туру", icon: "sun", color: "sky" }
+    };
+
+    const FAV_META = {
+      good: { dot: "bg-emerald-500", bg: "bg-emerald-50 text-emerald-800 border-emerald-200", label: "Сприятливо" },
+      moderate: { dot: "bg-amber-500", bg: "bg-amber-50 text-amber-800 border-amber-200", label: "Помірно" },
+      poor: { dot: "bg-rose-500", bg: "bg-rose-50 text-rose-800 border-rose-200", label: "Несприятливо" }
+    };
+
+    const defaultScenario = (PLAN.scenarios && PLAN.scenarios.find(s => s.is_default)) || (PLAN.scenarios && PLAN.scenarios[0]) || { scenario_id: "full", label_uk: "Повний маршрут" };
+
+    function loadState() {
+      const base = {
+        activeTab: "day",
+        activeDayIndex: (PLAN.days && PLAN.days[0]) ? PLAN.days[0].day_index : 1,
+        activeScenarioId: defaultScenario.scenario_id,
+        dayVariants: {},
+        flexSelections: {},
+        checkedItems: {},
+        customItems: []
+      };
+      (PLAN.flexible_events || []).forEach(ev => {
+        base.flexSelections[ev.event_id] = ev.default_day_index;
+      });
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return Object.assign(base, parsed, {
+            dayVariants: Object.assign({}, base.dayVariants, parsed.dayVariants || {}),
+            flexSelections: Object.assign({}, base.flexSelections, parsed.flexSelections || {}),
+            checkedItems: Object.assign({}, base.checkedItems, parsed.checkedItems || {}),
+            customItems: Array.isArray(parsed.customItems) ? parsed.customItems : []
+          });
+        }
+      } catch (e) { /* ignore storage restrictions */ }
+      return base;
+    }
+
+    let state = loadState();
+    let weatherChartInstance = null;
+    let budgetChartInstance = null;
+
+    function saveState() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) { /* ignore */ }
+    }
+
+    function esc(v) {
+      return String(v == null ? "" : v)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function fmtShortDate(iso) {
+      if (!iso || iso.length < 10) return iso || "";
+      return iso.slice(8, 10) + "." + iso.slice(5, 7);
+    }
+
+    function getDayVariantId(dayIndex) {
+      return state.dayVariants[String(dayIndex)] || "main";
+    }
+
+    function getActiveActivities(day, variantId) {
+      const variants = day.variants || [];
+      const v = variants.find(x => x.variant_id === variantId) || variants[0];
+      if (!v) return [];
+      const sid = state.activeScenarioId;
+      const filtered = (v.activities || []).filter(a => !a.scenario_ids || !a.scenario_ids.length || a.scenario_ids.includes(sid));
+      return filtered.length ? filtered : (v.activities || []);
+    }
+
+    function computeDynamicBudget() {
+      const sid = state.activeScenarioId;
+      const byCat = {};
+      let totalCard = 0;
+      let totalCash = 0;
+      (PLAN.days || []).forEach(day => {
+        const vid = getDayVariantId(day.day_index);
+        const acts = getActiveActivities(day, vid);
+        acts.forEach(a => {
+          const cVal = Number(a.cost_card_pln || 0);
+          const kVal = Number(a.cost_cash_pln || 0);
+          if (cVal <= 0 && kVal <= 0) return;
+          if (!byCat[a.category]) byCat[a.category] = { card: 0, cash: 0 };
+          byCat[a.category].card += cVal;
+          byCat[a.category].cash += kVal;
+          totalCard += cVal;
+          totalCash += kVal;
+        });
+      });
+      // Add any flexible events whose venue isn't already counted on the chosen day
+      (PLAN.flexible_events || []).forEach(ev => {
+        if (ev.scenario_ids && ev.scenario_ids.length && !ev.scenario_ids.includes(sid)) return;
+        const chosenIdx = Number(state.flexSelections[ev.event_id] || ev.default_day_index);
+        const day = (PLAN.days || []).find(d => d.day_index === chosenIdx);
+        const vid = getDayVariantId(chosenIdx);
+        const acts = day ? getActiveActivities(day, vid) : [];
+        const alreadyPresent = ev.venue_id && acts.some(a => a.venue_id === ev.venue_id);
+        if (!alreadyPresent && (ev.cost_card_pln > 0 || ev.cost_cash_pln > 0)) {
+          if (!byCat.excursion) byCat.excursion = { card: 0, cash: 0 };
+          byCat.excursion.card += Number(ev.cost_card_pln || 0);
+          byCat.excursion.cash += Number(ev.cost_cash_pln || 0);
+          totalCard += Number(ev.cost_card_pln || 0);
+          totalCash += Number(ev.cost_cash_pln || 0);
+        }
+      });
+      return { totalCard, totalCash, total: totalCard + totalCash, byCat };
+    }
+
+    function getActiveChecklist() {
+      const sid = state.activeScenarioId;
+      const base = (PLAN.checklist || []).filter(item => !item.scenario_ids || !item.scenario_ids.length || item.scenario_ids.includes(sid));
+      return base.concat(state.customItems || []);
+    }
+
+    function detectFlexConflict(ev, dayIdx) {
+      const day = (PLAN.days || []).find(d => d.day_index === dayIdx);
+      if (!day) return "";
+      const venue = (PLAN.verified_venues || []).find(v => v.venue_id === ev.venue_id);
+      if (venue && Array.isArray(venue.closed_days) && venue.closed_days.includes(day.weekday_en)) {
+        return "⚠️ Увага: у " + day.weekday_uk + " ця локація зачинена!";
+      }
+      const acts = getActiveActivities(day, getDayVariantId(dayIdx));
+      const hasDistant = acts.some(a => Number(a.drive_minutes || 0) >= 90);
+      if (hasDistant) {
+        return "⚠️ Можливе накладання з далеким виїздом цього дня — оберіть інший день або «Варіант 2».";
+      }
+      if (venue && venue.weather_sensitive && day.weather && day.weather.favorability === "poor") {
+        return "⚠️ Погода цього дня несприятлива для відкритої активності — краще перенести.";
+      }
+      return "";
+    }
+
+    function renderHeader() {
+      const inp = PLAN.input_contract || {};
+      const hotel = inp.hotel || {};
+      const dest = inp.destination || {};
+      const trav = inp.travelers || {};
+      const scenarios = PLAN.scenarios || [];
+      const budget = computeDynamicBudget();
+      const qa = PLAN.qa_report;
+      const qaBadge = qa
+        ? `<span class="inline-flex items-center gap-1 text-[12px] font-medium px-2 py-0.5 rounded-full ${qa.passed ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-amber-50 text-amber-700 border border-amber-200"}">
+             <i data-lucide="${qa.passed ? "shield-check" : "alert-triangle"}" class="w-3.5 h-3.5"></i>QA ${qa.passed_count}/${qa.total_count}
+           </span>`
+        : "";
+
+      const scenarioButtons = scenarios.map(sc => {
+        const active = sc.scenario_id === state.activeScenarioId;
+        return `<button type="button" data-scenario="${esc(sc.scenario_id)}"
+          class="flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-[13px] font-semibold transition ${active ? "bg-indigo-600 text-white shadow-sm" : "text-slate-600 hover:bg-slate-200/70"}">
+          ${esc(sc.label_uk)}
+        </button>`;
+      }).join("");
+
+      const activeSc = scenarios.find(s => s.scenario_id === state.activeScenarioId);
+
+      document.getElementById("header-root").innerHTML = `
+        <div class="flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2 min-w-0">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                <span class="text-[12px] font-semibold uppercase tracking-wide text-indigo-600">${esc(dest.country)}${dest.region ? " · " + esc(dest.region) : ""}</span>
+                ${qaBadge}
+                <span class="text-[12px] text-slate-400">v${esc(PLAN.version || 1)}</span>
+              </div>
+              <h1 class="text-[18px] sm:text-[21px] font-bold text-slate-900 leading-snug break-words">${esc(hotel.canonical_name)}</h1>
+              <p class="text-[13px] text-slate-600 mt-0.5">
+                📅 ${esc(PLAN.check_in_dmy)} – ${esc(PLAN.check_out_dmy)} (${esc((inp.dates || {}).nights)} н.) · 👨‍👦 1+1 (${esc(trav.child_name)}, ${esc(trav.child_age_years)} р., ${esc(trav.child_height_cm)} см)
+              </p>
+            </div>
+            <button id="open-deadlines-btn" type="button"
+              class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-[13px] font-semibold">
+              <i data-lucide="calendar-clock" class="w-4 h-4"></i>
+              <span class="hidden sm:inline">Дедлайни і DCC</span>
+              <span class="sm:hidden">Дедлайни</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-slate-100">
+            <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl w-full sm:w-auto">
+              ${scenarioButtons}
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-3 text-[13px] text-slate-600">
+              <span class="truncate">${activeSc ? esc(activeSc.subtitle_uk) : ""}</span>
+              <span class="shrink-0 font-bold text-slate-900 bg-slate-100 px-2.5 py-1 rounded-lg">${budget.total} PLN</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll("[data-scenario]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeScenarioId = btn.getAttribute("data-scenario");
+          saveState();
+          renderAll();
+        });
+      });
+      document.getElementById("open-deadlines-btn").addEventListener("click", openDeadlinesModal);
+    }
+
+    function renderNavigation() {
+      const mobileHtml = TABS.map(t => {
+        const active = state.activeTab === t.id;
+        return `<button type="button" data-tab="${t.id}" class="flex flex-col items-center justify-center py-2.5 gap-0.5 text-[12px] font-medium ${active ? "text-indigo-600" : "text-slate-500"}">
+          <i data-lucide="${t.icon}" class="w-5 h-5 ${active ? "stroke-[2.4]" : ""}"></i>
+          <span>${t.label}</span>
+        </button>`;
+      }).join("");
+      document.getElementById("mobile-tabs-grid").innerHTML = mobileHtml;
+
+      const desktopHtml = TABS.map(t => {
+        const active = state.activeTab === t.id;
+        return `<button type="button" data-tab="${t.id}" class="flex-1 inline-flex items-center justify-center gap-2 py-2 px-3 rounded-lg text-[14px] font-semibold transition ${active ? "bg-indigo-600 text-white shadow-sm" : "text-slate-600 hover:bg-slate-100"}">
+          <i data-lucide="${t.icon}" class="w-4 h-4"></i>
+          <span>${t.label}</span>
+        </button>`;
+      }).join("");
+      document.getElementById("desktop-tabs").innerHTML = desktopHtml;
+
+      document.querySelectorAll("[data-tab]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeTab = btn.getAttribute("data-tab");
+          saveState();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    }
+
+    function renderDayStrip() {
+      const wrap = document.getElementById("day-strip-wrap");
+      if (state.activeTab !== "day") {
+        wrap.innerHTML = "";
+        return;
+      }
+      const items = (PLAN.days || []).map(d => {
+        const active = d.day_index === state.activeDayIndex;
+        const fav = FAV_META[(d.weather && d.weather.favorability) || "good"] || FAV_META.good;
+        return `<button type="button" data-day="${d.day_index}"
+          class="snap-card shrink-0 w-[108px] text-left p-2.5 rounded-2xl border transition ${active ? "bg-indigo-600 text-white border-indigo-600 shadow-md" : "bg-white text-slate-800 border-slate-200 hover:border-indigo-300"}">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[12px] font-bold ${active ? "text-indigo-100" : "text-slate-500"}">Д${d.day_index} · ${esc(d.weekday_uk)}</span>
+            <span class="w-2.5 h-2.5 rounded-full ${active ? "bg-white" : fav.dot}"></span>
+          </div>
+          <div class="text-[15px] font-bold mt-0.5">${fmtShortDate(d.date_iso)}</div>
+          <div class="text-[12px] mt-0.5 ${active ? "text-indigo-100" : "text-slate-600"}">
+            ${d.weather ? Math.round(d.weather.t_max_c) + "°C · " + Math.round(d.weather.wind_kmh) + " км/г" : ""}
+          </div>
+          <div class="text-[11px] truncate mt-1 font-medium ${active ? "text-white/95" : "text-indigo-700"}">${esc(d.key_badge_uk)}</div>
+        </button>`;
+      }).join("");
+
+      wrap.innerHTML = `<div class="flex gap-2 overflow-x-auto no-scrollbar snap-row pb-1">${items}</div>`;
+      wrap.querySelectorAll("[data-day]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeDayIndex = Number(btn.getAttribute("data-day"));
+          saveState();
+          renderAll();
+        });
+      });
+    }
+
+    function renderActivityCard(a) {
+      const confBadge = a.schedule_confidence === "confirmed"
+        ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Підтверджено</span>`
+        : `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">≈ прогноз</span>`;
+      const costBadges = [];
+      if (a.cost_card_pln > 0) costBadges.push(`<span class="text-[12px] font-semibold px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-700">💳 ${a.cost_card_pln} PLN</span>`);
+      if (a.cost_cash_pln > 0) costBadges.push(`<span class="text-[12px] font-semibold px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700">💵 ${a.cost_cash_pln} PLN</span>`);
+      const mapsBtn = a.maps_url
+        ? `<a href="${esc(a.maps_url)}" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-[13px] font-semibold">
+             <i data-lucide="navigation" class="w-4 h-4"></i>
+             <span>Маршрут${a.drive_minutes ? " · ~" + a.drive_minutes + " хв" : ""}</span>
+           </a>`
+        : "";
+      const tips = [];
+      if (a.child_tip_uk) tips.push(`<div class="text-[13px] text-indigo-900 bg-indigo-50/70 rounded-xl px-3 py-2">👦 ${esc(a.child_tip_uk)}</div>`);
+      if (a.safety_tip_uk) tips.push(`<div class="text-[13px] text-amber-900 bg-amber-50/80 rounded-xl px-3 py-2">🛡 ${esc(a.safety_tip_uk)}</div>`);
+
+      return `
+        <article class="bg-white border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 shadow-sm min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <span class="inline-flex items-center gap-1.5 text-[13px] font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg">
+              <i data-lucide="clock" class="w-3.5 h-3.5"></i>${esc(a.start_time)} – ${esc(a.end_time)}
+            </span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${costBadges.join("")}
+              ${confBadge}
+            </div>
+          </div>
+          <h3 class="card-title font-bold text-slate-900 break-words">${esc(a.title_uk)}</h3>
+          <p class="card-desc text-slate-600 mt-1 break-words">${esc(a.description_uk)}</p>
+          ${tips.length ? `<div class="mt-2.5 space-y-1.5">${tips.join("")}</div>` : ""}
+          ${(mapsBtn || a.location_name) ? `
+            <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[13px] text-slate-500 flex items-center gap-1 min-w-0 truncate">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0"></i>
+                <span class="truncate">${esc(a.location_name || "Територія готелю")}</span>
+              </span>
+              ${mapsBtn}
+            </div>` : ""}
+        </article>
+      `;
+    }
+
+    function renderDayView() {
+      const days = PLAN.days || [];
+      const day = days.find(d => d.day_index === state.activeDayIndex) || days[0];
+      if (!day) return "<div class='p-6 text-center text-slate-500'>Дані розкладу відсутні.</div>";
+
+      const w = day.weather || {};
+      const fav = FAV_META[w.favorability || "good"] || FAV_META.good;
+      const vid = getDayVariantId(day.day_index);
+      const mainActs = getActiveActivities(day, "main");
+      const altActs = getActiveActivities(day, "alt");
+      const shownActs = vid === "alt" ? altActs : mainActs;
+
+      // Flexible bookable event selector
+      const flexBlock = (PLAN.flexible_events || []).map(ev => {
+        const chosen = Number(state.flexSelections[ev.event_id] || ev.default_day_index);
+        const conflict = detectFlexConflict(ev, chosen);
+        const opts = (ev.allowed_day_indices || []).map(di => {
+          const dd = days.find(x => x.day_index === di);
+          const lbl = dd ? ("День " + di + " (" + fmtShortDate(dd.date_iso) + ", " + dd.weekday_uk + ")") : ("День " + di);
+          return `<option value="${di}" ${di === chosen ? "selected" : ""}>${esc(lbl)}</option>`;
+        }).join("");
+        return `
+          <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-3.5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[12px] font-bold uppercase text-indigo-700">Гнучкий слот події (${esc(ev.time_slot)})</div>
+                <div class="text-[15px] font-bold text-slate-900">${esc(ev.title_uk)}</div>
+              </div>
+              <select data-flex="${esc(ev.event_id)}" class="rounded-xl border border-indigo-300 bg-white px-3 py-2 text-[14px] font-semibold text-slate-800">
+                ${opts}
+              </select>
+            </div>
+            ${conflict ? `<div class="mt-2 text-[13px] font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-1.5">${esc(conflict)}</div>` : `<div class="mt-1.5 text-[12px] text-indigo-800/80">${esc(ev.conflict_note_uk)}</div>`}
+          </div>
+        `;
+      }).join("");
+
+      // Fatigue & ROI audits (shown when relevant)
+      const fatigueHtml = (PLAN.fatigue_roi_audits || []).map(f => {
+        const rows = (f.comparison_matrix || []).map(opt => {
+          const badge = opt.verdict_badge === "recommended"
+            ? "<span class='px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800'>Рекомендовано</span>"
+            : opt.verdict_badge === "avoid"
+            ? "<span class='px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800'>Не радимо</span>"
+            : "<span class='px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800'>Компроміс</span>";
+          return `<tr class="border-t border-slate-100">
+            <td class="py-2 pr-2 font-semibold text-slate-900">${esc(opt.format_name_uk)}<div class="mt-0.5">${badge}</div></td>
+            <td class="py-2 px-2 whitespace-nowrap">${esc(opt.wake_up_time)}</td>
+            <td class="py-2 px-2 whitespace-nowrap">${esc(opt.total_road_hours)} год</td>
+            <td class="py-2 pl-2 text-slate-600">${esc(opt.emotional_roi_uk)} · ${esc(opt.opportunity_cost_uk)}</td>
+          </tr>`;
+        }).join("");
+        return `
+          <details class="bg-white border border-amber-200 rounded-2xl p-3.5 shadow-sm">
+            <summary class="cursor-pointer font-bold text-[15px] text-amber-900 flex items-center justify-between gap-2">
+              <span class="flex items-center gap-2"><i data-lucide="scale" class="w-4 h-4"></i>Аудит втоми та ROI: ${esc(f.excursion_name)}</span>
+              <span class="text-[12px] font-medium text-amber-700">Відкрити матрицю</span>
+            </summary>
+            <div class="mt-3 text-[13.5px] text-slate-700 space-y-2.5">
+              <p class="bg-amber-50 rounded-xl p-2.5 font-medium text-amber-950">${esc(f.honest_recommendation_uk)}</p>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-[13px] border-collapse">
+                  <thead><tr class="text-slate-500 text-[12px]"><th class="pb-1.5">Формат</th><th class="pb-1.5 px-2">Підйом</th><th class="pb-1.5 px-2">Дорога</th><th class="pb-1.5 pl-2">ROI та ціна дня</th></tr></thead>
+                  <tbody>${rows}</tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        `;
+      }).join("");
+
+      // Daily local/resort events + emergency medical
+      const localEvents = (day.local_events_block || []).map(ev => `
+        <div class="flex items-start justify-between gap-2 py-2 border-b border-slate-100 last:border-0">
+          <div class="min-w-0">
+            <div class="text-[13.5px] font-semibold text-slate-900">${esc(ev.title_uk)}</div>
+            ${ev.note_uk ? `<div class="text-[12.5px] text-slate-500">${esc(ev.note_uk)}</div>` : ""}
+          </div>
+          <div class="shrink-0 text-right">
+            <div class="text-[12.5px] font-bold text-indigo-700">${esc(ev.time_slot)}</div>
+            <div class="text-[11px] text-slate-400">${ev.source_kind === "confirmed" ? "підтверджено" : "≈ цикл"}</div>
+          </div>
+        </div>
+      `).join("");
+
+      const em = PLAN.emergency_medical || {};
+      const pharm = em.pharmacy || {};
+      const hosp = em.hospital || {};
+
+      const weatherBanner = `
+        <section class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h2 class="text-[17px] font-bold text-slate-900">День ${day.day_index}: ${esc(day.title_uk)}</h2>
+            <span class="inline-flex items-center gap-1.5 text-[12.5px] font-semibold px-2.5 py-1 rounded-full border ${fav.bg}">
+              <span class="w-2 h-2 rounded-full ${fav.dot}"></span>${fav.label}${w.is_climatology_estimate ? " (≈ клімат)" : ""}
+            </span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[13px]">
+            <div class="bg-slate-50 rounded-xl px-3 py-2">
+              <div class="text-slate-500 text-[11.5px]">Повітря / Море</div>
+              <div class="font-bold text-slate-900">${Math.round(w.t_min_c)}..${Math.round(w.t_max_c)}°C${w.sea_temp_c != null ? " · 🌊 " + w.sea_temp_c + "°C" : ""}</div>
+            </div>
+            <div class="bg-slate-50 rounded-xl px-3 py-2">
+              <div class="text-slate-500 text-[11.5px]">Вітер / Пориви</div>
+              <div class="font-bold text-slate-900">${Math.round(w.wind_kmh)} / ${Math.round(w.gusts_kmh)} км/год</div>
+            </div>
+            <div class="bg-slate-50 rounded-xl px-3 py-2">
+              <div class="text-slate-500 text-[11.5px]">Опади / УФ</div>
+              <div class="font-bold text-slate-900">${w.rain_mm} мм · UV ${w.uv_index}</div>
+            </div>
+            <div class="bg-amber-50/70 rounded-xl px-3 py-2">
+              <div class="text-amber-700 text-[11.5px]">Захід / Golden Hour</div>
+              <div class="font-bold text-amber-950">🌅 ${esc(w.sunset_time)} (${esc(w.golden_hour)})</div>
+            </div>
+          </div>
+          ${PLAN.weather_strategy_uk ? `<p class="mt-2.5 text-[13px] text-slate-600">🧭 ${esc(PLAN.weather_strategy_uk)}</p>` : ""}
+        </section>
+      `;
+
+      // Mobile variant switcher (instant state switch, zero reload)
+      const mobileVariantToggle = `
+        <div class="md:hidden grid grid-cols-2 gap-1.5 bg-slate-200/80 p-1 rounded-2xl">
+          <button type="button" data-variant="main" class="py-2 px-2.5 rounded-xl text-[13.5px] font-bold transition ${vid === "main" ? "bg-white text-indigo-700 shadow-sm" : "text-slate-600"}">
+            Варіант 1: Основний
+          </button>
+          <button type="button" data-variant="alt" class="py-2 px-2.5 rounded-xl text-[13.5px] font-bold transition ${vid === "alt" ? "bg-white text-indigo-700 shadow-sm" : "text-slate-600"}">
+            Варіант 2: Легкий
+          </button>
+        </div>
+      `;
+
+      // Mobile single-column vertical timeline vs Desktop proportional parallel tracks
+      const mobileTimeline = `<div class="md:hidden space-y-3">${shownActs.map(renderActivityCard).join("")}</div>`;
+      const desktopTracks = `
+        <div class="hidden md:grid md:grid-cols-2 gap-4 items-start">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between px-1">
+              <span class="text-[14px] font-bold text-indigo-700">Варіант 1: Основний</span>
+              <button type="button" data-variant="main" class="text-[12px] px-2.5 py-1 rounded-lg font-semibold ${vid === "main" ? "bg-indigo-600 text-white" : "bg-slate-200 text-slate-700"}">${vid === "main" ? "Активний у бюджеті" : "Обрати в бюджет"}</button>
+            </div>
+            ${mainActs.map(renderActivityCard).join("")}
+          </div>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between px-1">
+              <span class="text-[14px] font-bold text-emerald-700">Варіант 2: Легкий / Альтернативний</span>
+              <button type="button" data-variant="alt" class="text-[12px] px-2.5 py-1 rounded-lg font-semibold ${vid === "alt" ? "bg-emerald-600 text-white" : "bg-slate-200 text-slate-700"}">${vid === "alt" ? "Активний у бюджеті" : "Обрати в бюджет"}</button>
+            </div>
+            ${altActs.map(renderActivityCard).join("")}
+          </div>
+        </div>
+      `;
+
+      const serviceBlocks = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <section class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm">
+            <h3 class="text-[15px] font-bold text-slate-900 flex items-center gap-2 mb-2">
+              <i data-lucide="sparkles" class="w-4 h-4 text-indigo-600"></i>Події готелю та регіону
+            </h3>
+            <div>${localEvents}</div>
+          </section>
+          <section class="bg-white border border-rose-200/80 rounded-2xl p-3.5 shadow-sm">
+            <h3 class="text-[15px] font-bold text-rose-900 flex items-center gap-2 mb-2">
+              <i data-lucide="heart-pulse" class="w-4 h-4 text-rose-600"></i>Екстрена медицина (номер ${esc(em.emergency_number || "112")})
+            </h3>
+            <div class="space-y-2.5 text-[13.5px]">
+              <div class="flex items-center justify-between gap-2 bg-rose-50/60 rounded-xl p-2.5">
+                <div class="min-w-0">
+                  <div class="font-bold text-slate-900 truncate">💊 ${esc(pharm.name || "Мережева аптека")}</div>
+                  <div class="text-[12.5px] text-slate-600">~${esc(pharm.drive_minutes || 10)} хв авто ${pharm.phone ? "· " + esc(pharm.phone) : ""}</div>
+                </div>
+                ${pharm.maps_url ? `<a href="${esc(pharm.maps_url)}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-white border border-rose-200 text-rose-800 font-semibold text-[12.5px]">Карта</a>` : ""}
+              </div>
+              <div class="flex items-center justify-between gap-2 bg-rose-50/60 rounded-xl p-2.5">
+                <div class="min-w-0">
+                  <div class="font-bold text-slate-900 truncate">🏥 ${esc(hosp.name || "Клініка 24/7")}</div>
+                  <div class="text-[12.5px] text-slate-600">~${esc(hosp.drive_minutes || 15)} хв авто ${hosp.phone ? "· " + esc(hosp.phone) : ""}</div>
+                </div>
+                ${hosp.maps_url ? `<a href="${esc(hosp.maps_url)}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-white border border-rose-200 text-rose-800 font-semibold text-[12.5px]">Карта</a>` : ""}
+              </div>
+              <p class="text-[12.5px] text-slate-600">${esc(em.insurance_tip_uk || "")}</p>
+            </div>
+          </section>
+        </div>
+      `;
+
+      return [weatherBanner, flexBlock, mobileVariantToggle, mobileTimeline, desktopTracks, fatigueHtml, serviceBlocks].filter(Boolean).join("");
+    }
+
+    function renderAllDaysView() {
+      const rows = (PLAN.days || []).map(d => {
+        const fav = FAV_META[(d.weather && d.weather.favorability) || "good"] || FAV_META.good;
+        const vid = getDayVariantId(d.day_index);
+        const acts = getActiveActivities(d, vid);
+        const anchors = acts.map(a => `<span class="inline-block bg-slate-100 text-slate-800 rounded-lg px-2 py-0.5 text-[12.5px]"><b>${esc(a.start_time)}</b> ${esc(a.title_uk)}</span>`).join(" ");
+        return `
+          <div data-jump-day="${d.day_index}" class="cursor-pointer bg-white border border-slate-200 hover:border-indigo-400 rounded-2xl p-3.5 shadow-sm transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full ${fav.dot}"></span>
+                <span class="font-bold text-[15.5px] text-slate-900">День ${d.day_index} · ${fmtShortDate(d.date_iso)} (${esc(d.weekday_uk)})</span>
+              </div>
+              <div class="flex items-center gap-2 text-[12.5px]">
+                <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-semibold">${vid === "alt" ? "Варіант 2" : "Варіант 1"}</span>
+                <span class="text-slate-600">${d.weather ? Math.round(d.weather.t_max_c) + "°C · 🌅 " + esc(d.weather.sunset_time) : ""}</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">${anchors}</div>
+          </div>
+        `;
+      }).join("");
+
+      const rejected = (PLAN.rejected_closed_spots || []).length
+        ? `<section class="bg-slate-100 border border-slate-200 rounded-2xl p-3.5">
+             <h3 class="text-[14.5px] font-bold text-slate-800 mb-1.5">🚫 Відфільтровано Zero-Closed-Spots Gate</h3>
+             <ul class="space-y-1 text-[13px] text-slate-600 list-disc pl-5">
+               ${PLAN.rejected_closed_spots.map(r => `<li><b>${esc(r.name)}</b>: ${esc(r.reason_uk)}</li>`).join("")}
+             </ul>
+           </section>`
+        : "";
+
+      return `
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between px-1">
+            <h2 class="text-[17px] font-bold text-slate-900">Огляд усього туру (шахівниця)</h2>
+            <span class="text-[12.5px] text-slate-500">Натисніть на день для деталей</span>
+          </div>
+          ${rows}
+          ${rejected}
+        </div>
+      `;
+    }
+
+    function renderAnalyticsView() {
+      const b = computeDynamicBudget();
+      const pp = (PLAN.input_contract || {}).payment_profile || {};
+      const localTotal = Math.round(b.total * (pp.pln_to_local_rate || 1));
+      const localCash = Math.round(b.totalCash * (pp.pln_to_local_rate || 1));
+      const sampleW = (PLAN.days && PLAN.days[0] && PLAN.days[0].weather) || {};
+
+      return `
+        <div class="space-y-4">
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="bg-white border border-slate-200 rounded-2xl p-3 shadow-sm">
+              <div class="text-[11.5px] text-slate-500">Загалом (акт.)</div>
+              <div class="text-[18px] font-extrabold text-slate-900">${b.total} PLN</div>
+              <div class="text-[11.5px] text-slate-500">≈ ${localTotal} ${esc(pp.local_currency || "")}</div>
+            </div>
+            <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-3 shadow-sm">
+              <div class="text-[11.5px] text-indigo-700">💳 Картка</div>
+              <div class="text-[18px] font-extrabold text-indigo-900">${b.totalCard} PLN</div>
+              <div class="text-[11.5px] text-indigo-700">Decline DCC</div>
+            </div>
+            <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3 shadow-sm">
+              <div class="text-[11.5px] text-emerald-700">💵 Готівка</div>
+              <div class="text-[18px] font-extrabold text-emerald-900">${b.totalCash} PLN</div>
+              <div class="text-[11.5px] text-emerald-700">≈ ${localCash} ${esc(pp.local_currency || "")}</div>
+            </div>
+          </div>
+
+          <section class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="text-[15.5px] font-bold text-slate-900">🌤 Погодний індикатор: ${esc(sampleW.key_metric_label_uk || "Погода")}</h3>
+              <span class="text-[12px] text-indigo-600 font-semibold">Клік по стовпчику → відкриє день!</span>
+            </div>
+            <div class="relative h-56 w-full"><canvas id="weatherChart"></canvas></div>
+          </section>
+
+          <section class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="text-[15.5px] font-bold text-slate-900">💳 vs 💵 Розподіл бюджету (синхр. зі сценарієм)</h3>
+              <span class="text-[12px] text-slate-500">Валюта: ${esc(pp.base_currency || "PLN")}</span>
+            </div>
+            <div class="relative h-60 w-full"><canvas id="budgetChart"></canvas></div>
+          </section>
+        </div>
+      `;
+    }
+
+    function mountCharts() {
+      if (weatherChartInstance) { weatherChartInstance.destroy(); weatherChartInstance = null; }
+      if (budgetChartInstance) { budgetChartInstance.destroy(); budgetChartInstance = null; }
+      if (typeof Chart === "undefined") return;
+
+      const wCanvas = document.getElementById("weatherChart");
+      if (wCanvas && PLAN.days && PLAN.days.length) {
+        const labels = PLAN.days.map(d => "Д" + d.day_index + " " + fmtShortDate(d.date_iso));
+        const values = PLAN.days.map(d => Number((d.weather || {}).key_metric_value || 0));
+        const thr = Number((PLAN.days[0].weather || {}).key_metric_threshold || 25);
+        const colors = PLAN.days.map(d => {
+          const fav = (d.weather || {}).favorability;
+          if (fav === "poor") return "rgba(244, 63, 94, 0.8)";
+          if (fav === "moderate") return "rgba(245, 158, 11, 0.8)";
+          return "rgba(16, 185, 129, 0.82)";
+        });
+        weatherChartInstance = new Chart(wCanvas, {
+          type: "bar",
+          data: {
+            labels,
+            datasets: [
+              {
+                label: (PLAN.days[0].weather || {}).key_metric_label_uk || "Показник",
+                data: values,
+                backgroundColor: colors,
+                borderRadius: 8,
+                order: 2
+              },
+              {
+                type: "line",
+                label: "Поріг комфорту (" + thr + " " + ((PLAN.days[0].weather || {}).key_metric_unit || "") + ")",
+                data: values.map(() => thr),
+                borderColor: "#4f46e5",
+                borderWidth: 2,
+                borderDash: [6, 4],
+                pointRadius: 0,
+                fill: false,
+                order: 1
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            onClick: (_evt, elements) => {
+              if (elements && elements.length > 0) {
+                const idx = elements[0].index;
+                const targetDay = PLAN.days[idx];
+                if (targetDay) {
+                  state.activeDayIndex = targetDay.day_index;
+                  state.activeTab = "day";
+                  saveState();
+                  renderAll();
+                }
+              }
+            },
+            plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 12 } } } },
+            scales: { y: { beginAtZero: true } }
+          }
+        });
+      }
+
+      const bCanvas = document.getElementById("budgetChart");
+      if (bCanvas) {
+        const b = computeDynamicBudget();
+        const catKeys = Object.keys(b.byCat);
+        const catLabels = catKeys.length ? catKeys.map(k => (PLAN.category_labels_uk || {})[k] || k) : ["Курорт (All Inclusive)"];
+        const cardData = catKeys.length ? catKeys.map(k => b.byCat[k].card) : [0];
+        const cashData = catKeys.length ? catKeys.map(k => b.byCat[k].cash) : [0];
+
+        budgetChartInstance = new Chart(bCanvas, {
+          type: "bar",
+          data: {
+            labels: catLabels,
+            datasets: [
+              { label: "Картка (онлайн/термінал)", data: cardData, backgroundColor: "rgba(79, 70, 229, 0.85)", borderRadius: 6 },
+              { label: "Готівка", data: cashData, backgroundColor: "rgba(16, 185, 129, 0.85)", borderRadius: 6 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 12 } } } },
+            scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true } }
+          }
+        });
+      }
+    }
+
+    function renderChecklistView() {
+      const items = getActiveChecklist();
+      const doneCount = items.filter(it => !!state.checkedItems[it.item_id]).length;
+      const pct = items.length ? Math.round((doneCount / items.length) * 100) : 0;
+
+      const phasesHtml = Object.keys(PHASE_LABELS).map(phaseKey => {
+        const phaseItems = items.filter(it => (it.phase || "before_trip") === phaseKey);
+        if (!phaseItems.length) return "";
+        const meta = PHASE_LABELS[phaseKey];
+        const rows = phaseItems.map(it => {
+          const checked = !!state.checkedItems[it.item_id];
+          return `
+            <label class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 cursor-pointer transition">
+              <input type="checkbox" data-chk="${esc(it.item_id)}" ${checked ? "checked" : ""}
+                class="mt-0.5 w-5 h-5 rounded-md border-slate-300 text-indigo-600 focus:ring-indigo-500 shrink-0" />
+              <span class="text-[14px] leading-snug ${checked ? "line-through text-slate-400" : "text-slate-800"}">
+                ${it.priority === "high" && !checked ? "<b class='text-rose-600'>• </b>" : ""}${esc(it.text_uk)}
+              </span>
+            </label>
+          `;
+        }).join("");
+        return `
+          <section class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm">
+            <h3 class="text-[15px] font-bold text-slate-900 flex items-center gap-2 mb-2">
+              <i data-lucide="${meta.icon}" class="w-4 h-4 text-indigo-600"></i>${meta.title}
+            </h3>
+            <div class="divide-y divide-slate-100">${rows}</div>
+          </section>
+        `;
+      }).join("");
+
+      return `
+        <div class="space-y-3.5">
+          <section class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <h2 class="text-[16px] font-bold text-slate-900">Готовність до подорожі</h2>
+              <span class="text-[15px] font-extrabold text-indigo-700">${pct}% (${doneCount}/${items.length})</span>
+            </div>
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+          </section>
+          ${phasesHtml}
+          <form id="custom-chk-form" class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm flex gap-2">
+            <input id="custom-chk-input" type="text" placeholder="Додати свій пункт у чекліст..."
+              class="flex-1 min-w-0 rounded-xl border border-slate-300 px-3 py-2 text-[14px]" />
+            <button type="submit" class="shrink-0 px-4 py-2 rounded-xl bg-indigo-600 text-white font-semibold text-[14px]">Додати</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function openDeadlinesModal() {
+      const sid = state.activeScenarioId;
+      const dls = (PLAN.deadlines || []).filter(d => !d.scenario_ids || !d.scenario_ids.length || d.scenario_ids.includes(sid));
+      const dlRows = dls.map(d => {
+        const pm = (PLAN.payment_method_labels_uk || {})[d.payment_method] || d.payment_method;
+        return `<tr class="border-t border-slate-100">
+          <td class="py-2 pr-2 font-mono text-[12.5px] whitespace-nowrap font-bold text-indigo-700">${esc(d.deadline_display)}</td>
+          <td class="py-2 px-2"><b>${esc(d.title_uk)}</b><div class="text-[12.5px] text-slate-600">${esc(d.action_uk)}</div></td>
+          <td class="py-2 pl-2 text-[12.5px] whitespace-nowrap">${esc(pm)}<br/><b>${d.amount_pln ? d.amount_pln + " PLN" : "0 PLN"}</b></td>
+        </tr>`;
+      }).join("");
+
+      const walkIns = (PLAN.walk_in_activities || []).map(w =>
+        `<li><b>${esc(w.name)}</b> — ${esc(w.why_no_prebook_uk)} ${w.estimated_cost_uk ? "(" + esc(w.estimated_cost_uk) + ")" : ""}</li>`
+      ).join("");
+
+      const hols = (PLAN.public_holidays || []).length
+        ? PLAN.public_holidays.map(h => `<li><b>${fmtShortDate(h.date_iso)} — ${esc(h.name_uk)}</b>: ${esc(h.impact_uk)}</li>`).join("")
+        : "<li>Критичних національних банківських вихідних на ці дати не виявлено.</li>";
+
+      const ph = PLAN.payment_hygiene || {};
+      const ts = PLAN.transport_safety || {};
+
+      document.getElementById("deadlines-modal-body").innerHTML = `
+        <div>
+          <h4 class="font-bold text-[15px] text-slate-900 mb-2">1. Хронологічні дедлайни бронювань</h4>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-[13px] border-collapse">
+              <thead><tr class="text-slate-500 text-[12px]"><th class="pb-1.5">Дедлайн</th><th class="pb-1.5 px-2">Дія</th><th class="pb-1.5 pl-2">Оплата</th></tr></thead>
+              <tbody>${dlRows || "<tr><td colspan='3' class='py-2 text-slate-500'>Обов'язкових передоплат для цього сценарію немає.</td></tr>"}</tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-bold text-[15px] text-slate-900 mb-1.5">2. Бездедлайнові активності (Walk-in, без гідів)</h4>
+          <ul class="list-disc pl-5 space-y-1 text-[13.5px]">${walkIns || "<li>Локальні прогулянки та пляжі доступні без попереднього бронювання.</li>"}</ul>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 space-y-2">
+          <h4 class="font-bold text-[15px] text-amber-950">3. Фінансово-транспортна безпека та Decline DCC</h4>
+          <p><b>Свята:</b></p>
+          <ul class="list-disc pl-5 space-y-0.5 text-[13px]">${hols}</ul>
+          <p><b>Термінали (Decline DCC):</b> ${esc(ph.decline_dcc_instruction_uk)}</p>
+          <p><b>Готівка / Картка:</b> ${esc(ph.cash_vs_card_ratio_uk)}</p>
+          <p><b>Банкомати:</b> ${esc(ph.recommended_atms_uk)}</p>
+          <p><b>Таксі:</b> ${esc((ts.verified_apps || []).join(", "))} — ${esc(ts.official_pickup_rules_uk)}</p>
+          <p><b>Приватність:</b> ${esc(ts.private_transfer_policy_uk)}</p>
+        </div>
+      `;
+      document.getElementById("deadlines-modal").classList.remove("hidden");
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderMain() {
+      const root = document.getElementById("main-root");
+      if (state.activeTab === "day") {
+        root.innerHTML = renderDayView();
+        root.querySelectorAll("[data-variant]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.dayVariants[String(state.activeDayIndex)] = btn.getAttribute("data-variant");
+            saveState();
+            renderAll();
+          });
+        });
+        root.querySelectorAll("[data-flex]").forEach(sel => {
+          sel.addEventListener("change", () => {
+            state.flexSelections[sel.getAttribute("data-flex")] = Number(sel.value);
+            saveState();
+            renderAll();
+          });
+        });
+      } else if (state.activeTab === "all") {
+        root.innerHTML = renderAllDaysView();
+        root.querySelectorAll("[data-jump-day]").forEach(card => {
+          card.addEventListener("click", () => {
+            state.activeDayIndex = Number(card.getAttribute("data-jump-day"));
+            state.activeTab = "day";
+            saveState();
+            renderAll();
+          });
+        });
+      } else if (state.activeTab === "analytics") {
+        root.innerHTML = renderAnalyticsView();
+        mountCharts();
+      } else if (state.activeTab === "checklist") {
+        root.innerHTML = renderChecklistView();
+        root.querySelectorAll("[data-chk]").forEach(box => {
+          box.addEventListener("change", () => {
+            state.checkedItems[box.getAttribute("data-chk")] = box.checked;
+            saveState();
+            renderAll();
+          });
+        });
+        const form = document.getElementById("custom-chk-form");
+        if (form) {
+          form.addEventListener("submit", e => {
+            e.preventDefault();
+            const inp = document.getElementById("custom-chk-input");
+            const txt = (inp.value || "").trim();
+            if (!txt) return;
+            state.customItems.push({
+              item_id: "custom_" + Date.now(),
+              phase: "packing",
+              text_uk: txt,
+              priority: "normal"
+            });
+            saveState();
+            renderAll();
+          });
+        }
+      }
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderNavigation();
+      renderDayStrip();
+      renderMain();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    document.getElementById("close-deadlines-btn").addEventListener("click", () => {
+      document.getElementById("deadlines-modal").classList.add("hidden");
+    });
+    document.getElementById("deadlines-modal").addEventListener("click", e => {
+      if (e.target.id === "deadlines-modal") {
+        document.getElementById("deadlines-modal").classList.add("hidden");
+      }
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
